@@ -334,9 +334,9 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .sub-hero .actions { margin-top: var(--space-lg); }
 .callintro { display: grid; gap: var(--space-xl); }
 .callintro .call__lead { max-width: 44ch; font-size: var(--text-xl); font-weight: 600; line-height: 1.4; }
-.contributions-display { display: grid; gap: var(--space-md); max-width: 75ch; }
-.contributions-display h2 { max-width: none; margin-bottom: var(--space-sm); }
-.contributions-display ul { display: grid; gap: var(--space-sm); padding-left: var(--space-lg); list-style: disc; }
+.contributions { display: grid; gap: var(--space-md); max-width: 75ch; }
+.contributions h2 { max-width: none; }
+.contributions h3 { margin-top: var(--space-md); font: 700 var(--text-xl)/1.2 var(--font-display); }
 .section--band .prompts { margin-top: 0; }
 .timeline-fig { margin: 0; }
 .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
@@ -453,7 +453,20 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
   <section class="section">
     <div class="container callintro">
       <p class="call__lead">Les corps travaillent, saignent, nourrissent, désirent, se fatiguent et résistent. Ils donnent et reçoivent des soins. Ils rient aussi, jouent et sèment le trouble. Dans les lieux de soin, les foyers et les communautés, les règles, les politiques et les rapports politiques façonnent l’accès aux soins, les façons de les prodiguer et les savoirs qui comptent. Que rendent possibles les rencontres entre corps, technologies et environnements, et que se passe-t-il lorsque les corps refusent de se conformer ?</p>
-      <p>Les résumés de présentations individuelles, panels, posters, cartes postales et provocations sont les bienvenus en <strong>anglais, allemand, français ou espagnol</strong>. Les séances plénières se tiendront en anglais. Des sessions en allemand, français ou espagnol seront proposées si nous recevons suffisamment de contributions dans la langue concernée, avec traduction vers l’anglais. Veuillez indiquer la langue dans laquelle vous souhaitez présenter et, séparément, si vous seriez en mesure de présenter en anglais et si vous accepteriez de le faire dans le cas où une session dans votre langue de préférence ne pourrait pas être proposée.</p>
+      <section class="contributions" aria-labelledby="contributions-title">
+  <h2 id="contributions-title">Comment participer</h2>
+  <p>Nous accueillons les propositions de communications individuelles et de panels pour les sessions parallèles. Étudiantes et étudiants, personnel infirmier en exercice, chercheuses et chercheurs peuvent présenter des travaux en cours dans le format de leur choix.</p>
+  <h3>Communications individuelles</h3>
+  <p>Vous pouvez développer un argument philosophique, présenter une recherche ou explorer une question issue de votre pratique. Proposez un résumé de 350 mots maximum.</p>
+  <p>Prévoyez 8 à 10 minutes pour présenter votre communication, puis 5 à 7 minutes pour les questions.</p>
+  <h3>Panels</h3>
+  <p>Réunissez des collègues autour d’une question commune pour une session parallèle de 90 minutes. Soumettez un seul résumé de 500 mots maximum pour l’ensemble du panel.</p>
+  <p>À titre indicatif, un panel peut réunir 2 à 6 personnes. En petit groupe, chaque personne a davantage de temps pour développer son argument. Pour un panel plus nombreux, de courtes interventions en ouverture laissent du temps pour échanger avec le public.</p>
+  <h3 id="display-contributions-title">Posters, cartes postales et provocations</h3>
+  <p>Vous pouvez aussi exposer votre travail lors d’une séance dédiée et en discuter avec le public. Un poster présente votre travail sous forme visuelle. Une carte postale exprime une idée par le texte ou l’image sur une seule feuille A5 ou A4. Une provocation soulève, par un court texte ou une image, une question qui bouscule les idées reçues ou avance une thèse qui prête à débat.</p>
+  <p>En 300 mots maximum, indiquez le format choisi, l’idée ou la question que vous souhaitez explorer et son lien avec la philosophie infirmière.</p>
+</section>
+      <p>Quel que soit le format choisi, vous pouvez soumettre votre résumé en <strong>anglais, allemand, français ou espagnol</strong>. Les séances plénières se tiendront en anglais. Si nous recevons suffisamment de propositions en allemand, en français ou en espagnol, nous organiserons des sessions dans la langue concernée, avec traduction vers l’anglais. Indiquez la langue dans laquelle vous souhaitez intervenir. Si une session dans cette langue ne peut être proposée, précisez séparément si vous seriez en mesure de présenter en anglais et si vous accepteriez de le faire.</p>
       <figure class="timeline-fig">
   <ol class="timeline" aria-label="Dates limites de soumission et d’envoi des décisions">
     <li><b>15 déc. 2026</b><span>Date limite pour l’évaluation anticipée facultative</span></li>
@@ -463,18 +476,6 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
   </ol>
   <figcaption class="timeline-note">La date limite finale pour tous les types de contributions est le 31 mars 2027 à 23:59, heure de Berlin. La session de décembre est facultative : soumettez votre proposition au plus tard le 15 décembre à 23:59, heure de Berlin, si vous souhaitez recevoir une réponse au plus tard le 15 janvier 2027. Vous pourrez recevoir une réponse plus tôt.</figcaption>
 </figure>
-      <section class="contributions-display" aria-labelledby="display-contributions-title">
-  <h2 id="display-contributions-title">Posters, cartes postales et provocations</h2>
-  <p>Nous accueillons des contributions qui explorent une question philosophique, remettent en cause un présupposé ou ouvrent une discussion sur les soins infirmiers en lien avec le thème du colloque, <em>Ce que peuvent les corps</em>. Il peut s’agir de travaux en cours, de réflexions sur la pratique, d’arguments en développement ou d’explorations créatives.</p>
-  <p>Les contributions peuvent prendre l’une des trois formes suivantes :</p>
-  <ul>
-    <li><strong>Poster :</strong> une présentation visuelle d’une recherche, d’un argument philosophique ou d’une réflexion critique.</li>
-    <li><strong>Carte postale :</strong> une contribution sur une seule page A5 ou A4, utilisant un texte court, des images ou les deux pour communiquer une idée.</li>
-    <li><strong>Provocation :</strong> une contribution écrite ou visuelle concise, qui développe une question ou une affirmation stimulante et invite les autres à y réfléchir.</li>
-  </ul>
-  <p>Les contributions acceptées seront exposées pendant le colloque. Une session sera consacrée à leur découverte et à la discussion avec les personnes qui les présentent. Nous encourageons particulièrement les propositions des étudiantes et étudiants, du personnel infirmier en exercice et des personnes qui développent de nouvelles idées.</p>
-  <p>Veuillez soumettre un résumé de <strong>300 mots</strong> au maximum, présentant votre idée ou question centrale, sa pertinence pour la philosophie infirmière et la manière dont vous comptez la présenter. Précisez si vous proposez un poster, une carte postale ou une provocation. Il n’est pas nécessaire d’avoir achevé une étude de recherche.</p>
-</section>
     </div>
   </section>
   <section class="section section--band">

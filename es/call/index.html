@@ -334,9 +334,9 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .sub-hero .actions { margin-top: var(--space-lg); }
 .callintro { display: grid; gap: var(--space-xl); }
 .callintro .call__lead { max-width: 44ch; font-size: var(--text-xl); font-weight: 600; line-height: 1.4; }
-.contributions-display { display: grid; gap: var(--space-md); max-width: 75ch; }
-.contributions-display h2 { max-width: none; margin-bottom: var(--space-sm); }
-.contributions-display ul { display: grid; gap: var(--space-sm); padding-left: var(--space-lg); list-style: disc; }
+.contributions { display: grid; gap: var(--space-md); max-width: 75ch; }
+.contributions h2 { max-width: none; }
+.contributions h3 { margin-top: var(--space-md); font: 700 var(--text-xl)/1.2 var(--font-display); }
 .section--band .prompts { margin-top: 0; }
 .timeline-fig { margin: 0; }
 .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
@@ -453,7 +453,20 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
   <section class="section">
     <div class="container callintro">
       <p class="call__lead">Los cuerpos trabajan, sangran, alimentan, desean, se cansan y resisten. Dan y reciben cuidados. También ríen, juegan y arman revuelo. En las clínicas, los hogares y las comunidades, las normas, las políticas y la política determinan quién recibe cuidados, cómo se prestan y qué conocimientos cuentan. ¿Qué se hace posible en los encuentros entre cuerpos, tecnologías y entornos, y qué ocurre cuando los cuerpos se niegan a encajar?</p>
-      <p>Se aceptan resúmenes para presentaciones individuales, paneles, pósteres, postales y provocaciones en <strong>inglés, alemán, francés o español</strong>. Las sesiones plenarias serán en inglés. Se organizarán sesiones en alemán, francés o español cuando recibamos suficientes propuestas en ese idioma, con traducción al inglés. Indique el idioma en el que prefiere presentar y, por separado, si podría y estaría dispuesto o dispuesta a presentar en inglés si no es posible ofrecer una sesión en su idioma preferido.</p>
+      <section class="contributions" aria-labelledby="contributions-title">
+  <h2 id="contributions-title">Formas de participar</h2>
+  <p>Se admiten propuestas de ponencias individuales y paneles para las sesiones simultáneas. Invitamos a estudiantes, profesionales de enfermería en ejercicio y personal investigador a compartir trabajos en curso en cualquiera de los formatos.</p>
+  <h3>Ponencias individuales</h3>
+  <p>Puede desarrollar un argumento filosófico, presentar una investigación o explorar una pregunta surgida de la práctica. Envíe un resumen de hasta 350 palabras.</p>
+  <p>Calcule entre 8 y 10 minutos para presentar su ponencia y, a continuación, entre 5 y 7 minutos para preguntas.</p>
+  <h3>Paneles</h3>
+  <p>Puede reunir a varios colegas para abordar una pregunta común en una sesión simultánea de 90 minutos. Envíe un único resumen de hasta 500 palabras para todo el panel.</p>
+  <p>Como orientación, sugerimos entre 2 y 6 ponentes. En un panel pequeño, cada persona dispone de más tiempo para desarrollar su argumento. Si hay más ponentes, conviene que las intervenciones iniciales sean breves para dejar tiempo al diálogo con el público.</p>
+  <h3 id="display-contributions-title">Pósteres, postales y provocaciones</h3>
+  <p>También puede compartir su trabajo en una sesión de exposición y comentarlo con las personas que asistan. Un póster presenta el trabajo de forma visual. Una postal comunica una idea con palabras o imágenes en una sola hoja de tamaño A5 o A4. Una provocación plantea una pregunta o una afirmación que invite al debate mediante un texto breve o una imagen.</p>
+  <p>En un máximo de 300 palabras, indique qué formato propone, qué idea o pregunta desea explorar y cómo se relaciona con la filosofía de la enfermería.</p>
+</section>
+      <p>Puede enviar su resumen en <strong>inglés, alemán, francés o español</strong>, cualquiera que sea el formato elegido. Las sesiones plenarias serán en inglés. Se organizarán sesiones en alemán, francés o español cuando recibamos suficientes propuestas en ese idioma, con traducción al inglés. Indique el idioma en el que prefiere presentar y, por separado, si podría y estaría dispuesto o dispuesta a presentar en inglés si no es posible ofrecer una sesión en su idioma preferido.</p>
       <figure class="timeline-fig">
   <ol class="timeline" aria-label="Fechas límite de envío y de comunicación de decisiones">
     <li><b>15 dic. 2026</b><span>Fecha límite para la revisión anticipada opcional</span></li>
@@ -463,18 +476,6 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
   </ol>
   <figcaption class="timeline-note">La fecha límite definitiva para todos los tipos de contribución es el 31 de marzo de 2027 a las 23:59, hora de Berlín. La ronda de diciembre es opcional: envíe su propuesta antes de que finalice el 15 de diciembre a las 23:59, hora de Berlín, si desea recibir una decisión a más tardar el 15 de enero de 2027. Es posible que reciba una respuesta antes.</figcaption>
 </figure>
-      <section class="contributions-display" aria-labelledby="display-contributions-title">
-  <h2 id="display-contributions-title">Pósteres, postales y provocaciones</h2>
-  <p>Acogemos contribuciones que exploren una pregunta filosófica, cuestionen un supuesto o abran una conversación sobre la enfermería en relación con el tema del congreso, <em>Lo que pueden los cuerpos</em>. Pueden incluir trabajos en curso, reflexiones sobre la práctica, argumentos en desarrollo o exploraciones creativas.</p>
-  <p>Las contribuciones pueden adoptar uno de estos tres formatos:</p>
-  <ul>
-    <li><strong>Póster:</strong> una presentación visual de una investigación, un argumento filosófico o una reflexión crítica.</li>
-    <li><strong>Postal:</strong> una única contribución en formato A5 o A4 que utilice un texto breve, imágenes o una combinación de ambos para comunicar una idea.</li>
-    <li><strong>Provocación:</strong> una contribución escrita o visual concisa que desarrolle una pregunta o afirmación desafiante e invite a otras personas a reflexionar sobre ella.</li>
-  </ul>
-  <p>Las contribuciones aceptadas se expondrán durante el congreso, con una sesión específica para que las personas asistentes exploren los trabajos y los comenten con sus autores. Invitamos especialmente a enviar propuestas a estudiantes, profesionales de enfermería en ejercicio y personas que estén desarrollando nuevas ideas.</p>
-  <p>Envíe un resumen de hasta <strong>300 palabras</strong> que exponga su idea o pregunta central, su relevancia para la filosofía de la enfermería y cómo pretende presentarla. Indique si propone un póster, una postal o una provocación. No es necesario haber completado un estudio de investigación.</p>
-</section>
     </div>
   </section>
   <section class="section section--band">

@@ -334,9 +334,9 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .sub-hero .actions { margin-top: var(--space-lg); }
 .callintro { display: grid; gap: var(--space-xl); }
 .callintro .call__lead { max-width: 44ch; font-size: var(--text-xl); font-weight: 600; line-height: 1.4; }
-.contributions-display { display: grid; gap: var(--space-md); max-width: 75ch; }
-.contributions-display h2 { max-width: none; margin-bottom: var(--space-sm); }
-.contributions-display ul { display: grid; gap: var(--space-sm); padding-left: var(--space-lg); list-style: disc; }
+.contributions { display: grid; gap: var(--space-md); max-width: 75ch; }
+.contributions h2 { max-width: none; }
+.contributions h3 { margin-top: var(--space-md); font: 700 var(--text-xl)/1.2 var(--font-display); }
 .section--band .prompts { margin-top: 0; }
 .timeline-fig { margin: 0; }
 .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
@@ -453,7 +453,20 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
   <section class="section">
     <div class="container callintro">
       <p class="call__lead">Körper arbeiten, bluten, nähren, begehren, ermüden und leisten Widerstand. Sie sorgen für andere und werden umsorgt. Sie lachen auch, spielen und stiften Unruhe. In Kliniken, zu Hause und in Gemeinschaften prägen Regeln, Richtlinien und Politik, wer Versorgung erhält, wie sie geleistet wird und wessen Wissen zählt. Was wird durch Begegnungen zwischen Körpern, Technologien und Umgebungen möglich – und was geschieht, wenn Körper sich nicht einfügen wollen?</p>
-      <p>Abstracts für Einzelvorträge, Panels, Poster, Postkarten und Provokationen können auf <strong>Englisch, Deutsch, Französisch oder Spanisch</strong> eingereicht werden. Die Plenarveranstaltungen finden auf Englisch statt. Bei ausreichend vielen Einreichungen in der jeweiligen Sprache bieten wir Sitzungen auf Deutsch, Französisch oder Spanisch mit Übersetzung ins Englische an. Bitte geben Sie Ihre bevorzugte Vortragssprache an und teilen Sie uns gesondert mit, ob Sie auch auf Englisch vortragen könnten und möchten, falls keine Sitzung in Ihrer bevorzugten Sprache angeboten werden kann.</p>
+      <section class="contributions" aria-labelledby="contributions-title">
+  <h2 id="contributions-title">Beitragsformate</h2>
+  <p>Für die parallelen Sitzungen freuen wir uns auf Vorschläge für Einzelvorträge und Panels. Studierende, Pflegefachpersonen aus der Praxis und Forschende sind herzlich eingeladen, auch laufende Arbeiten vorzustellen. Dafür stehen alle Beitragsformate offen.</p>
+  <h3>Einzelvorträge</h3>
+  <p>In Ihrem Vortrag können Sie ein philosophisches Argument entwickeln, Ihre Forschung vorstellen oder einer Frage aus der Praxis nachgehen. Reichen Sie dafür ein Abstract mit bis zu 350 Wörtern ein.</p>
+  <p>Planen Sie für Ihren Vortrag 8–10 Minuten und im Anschluss 5–7 Minuten für Fragen ein.</p>
+  <h3>Panels</h3>
+  <p>Für ein Panel steht Ihnen eine der 90-minütigen parallelen Sitzungen zur Verfügung. Hier können Sie gemeinsam mit Kolleginnen und Kollegen einer Frage nachgehen. Reichen Sie für das gesamte Panel ein gemeinsames Abstract mit bis zu 500 Wörtern ein.</p>
+  <p>Als Orientierung für die Planung empfehlen wir zwei bis sechs Vortragende. In einem kleineren Panel hat jede Person mehr Zeit, ein Argument zu entwickeln. Bei einem größeren Panel lassen kurze Eingangsbeiträge Raum für die Diskussion mit dem Publikum.</p>
+  <h3 id="display-contributions-title">Poster, Postkarten und Provokationen</h3>
+  <p>Sie können Ihre Arbeit auch ausstellen und in einer eigens dafür vorgesehenen Sitzung mit den Teilnehmenden diskutieren. Auf einem Poster stellen Sie Ihre Arbeit visuell dar. Auf einer Postkarte im Format A5 oder A4 vermitteln Sie eine Idee in Wort oder Bild. Bei einer Provokation werfen Sie mit einem kurzen Text oder einem Bild eine herausfordernde Frage auf oder stellen eine These zur Diskussion.</p>
+  <p>Beschreiben Sie in höchstens 300 Wörtern, welches Format Sie vorschlagen, welcher Idee oder Frage Sie nachgehen möchten und wie diese mit der Pflegephilosophie zusammenhängt.</p>
+</section>
+      <p>Für alle Beitragsformate können Sie Ihr Abstract auf <strong>Englisch, Deutsch, Französisch oder Spanisch</strong> einreichen. Die Plenarveranstaltungen finden auf Englisch statt. Bei ausreichend vielen Einreichungen in der jeweiligen Sprache bieten wir Sitzungen auf Deutsch, Französisch oder Spanisch mit Übersetzung ins Englische an. Bitte geben Sie Ihre bevorzugte Vortragssprache an und teilen Sie uns gesondert mit, ob Sie auch auf Englisch vortragen könnten und möchten, falls keine Sitzung in Ihrer bevorzugten Sprache angeboten werden kann.</p>
       <figure class="timeline-fig">
   <ol class="timeline" aria-label="Einreichungsfristen und Entscheidungstermine">
     <li><b>15. Dez. 2026</b><span>Frist für die optionale frühzeitige Begutachtung</span></li>
@@ -463,18 +476,6 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
   </ol>
   <figcaption class="timeline-note">Die letzte Einreichungsfrist für alle Beitragsformate ist der 31. März 2027 um 23:59 Uhr Berliner Zeit. Die Dezemberrunde ist optional: Reichen Sie Ihren Beitrag bis zum 15. Dezember um 23:59 Uhr Berliner Zeit ein, wenn Sie spätestens am 15. Januar 2027 eine Entscheidung erhalten möchten. Möglicherweise hören Sie schon früher von uns.</figcaption>
 </figure>
-      <section class="contributions-display" aria-labelledby="display-contributions-title">
-  <h2 id="display-contributions-title">Poster, Postkarten und Provokationen</h2>
-  <p>Wir freuen uns über Beiträge, die eine philosophische Frage untersuchen, eine Annahme infrage stellen oder ein Gespräch über Pflege im Zusammenhang mit dem Konferenzthema <em>Was Körper können</em> eröffnen. Dazu können laufende Arbeiten, Reflexionen aus der Praxis, erste Argumentationsansätze oder kreative Erkundungen gehören.</p>
-  <p>Beiträge können eines von drei Formaten haben:</p>
-  <ul>
-    <li><strong>Poster:</strong> eine visuelle Darstellung von Forschung, eines philosophischen Arguments oder einer kritischen Reflexion.</li>
-    <li><strong>Postkarte:</strong> ein einzelner Beitrag im Format A5 oder A4, der mit einem kurzen Text, Bildern oder beidem eine Idee vermittelt.</li>
-    <li><strong>Provokation:</strong> ein kurzer schriftlicher oder visueller Beitrag, der eine herausfordernde Frage oder These entwickelt und andere dazu einlädt, sie weiterzudenken.</li>
-  </ul>
-  <p>Angenommene Beiträge werden auf der Konferenz ausgestellt. In einer eigenen Sitzung können die Teilnehmenden die Arbeiten erkunden und mit den Beitragenden diskutieren. Besonders freuen wir uns über Einreichungen von Studierenden, praktisch tätigen Pflegefachpersonen und Menschen, die neue Ideen entwickeln.</p>
-  <p>Bitte reichen Sie ein Abstract mit bis zu <strong>300 Wörtern</strong> ein, das Ihre zentrale Idee oder Frage, deren Bedeutung für die Pflegephilosophie und die geplante Darstellungsform skizziert. Geben Sie an, ob Sie ein Poster, eine Postkarte oder eine Provokation vorschlagen. Eine abgeschlossene Forschungsstudie ist nicht erforderlich.</p>
-</section>
     </div>
   </section>
   <section class="section section--band">
