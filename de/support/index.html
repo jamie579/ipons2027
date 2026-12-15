@@ -227,7 +227,7 @@ button, input, select, textarea { font: inherit; }
 .support-section p { line-height: 1.65; }
 .support-contact { display: grid; justify-items: start; gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-ink); }
 .support-contact h2 { margin: 0; }
-.support-contact .btn { max-width: 100%; padding-block: var(--space-sm); white-space: normal; text-align: center; line-height: 1.25; }
+.support-contact .btn { max-width: 100%; padding-block: var(--space-sm); white-space: normal; overflow-wrap: anywhere; text-transform: none; text-align: center; line-height: 1.25; }
 @media (max-width: 40rem) { .support-hero, .support-main { padding-block: var(--space-xl); } }
 
 /* Shared navigation for the complete public conference site. */
@@ -257,6 +257,7 @@ button, input, select, textarea { font: inherit; }
 .language-switcher a:hover, .language-switcher a[aria-current] { background: var(--color-accent-3); color: var(--color-night); }
 html:not([lang="en"]) h1, html:not([lang="en"]) h2, html:not([lang="en"]) h3 { hyphens: auto; }
 html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
 .public-footer { padding-block: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); }
 .public-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-bottom: var(--space-lg); }
 .public-footer__links a { display: inline-block; padding-block: var(--space-2xs); font-size: var(--text-sm); font-weight: 600; }
@@ -346,8 +347,8 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
       </section>
       <section class="support-contact" aria-labelledby="support-contact-title">
         <h2 id="support-contact-title">Sprechen Sie mit uns</h2>
-        <p>Konferenzleitung: Jamie B. Smith, Charité – Universitätsmedizin Berlin.</p>
-        <a class="btn btn--quiet" href="mailto:contact@ipons2027.com">Unterstützung für IPONS 2027 besprechen</a>
+        <p>Wenn Sie die Konferenz durch Sponsoring oder auf andere Weise unterstützen möchten, schreiben Sie an Jamie B. Smith und Eva Willis. Nur die beiden erhalten Nachrichten an diese Adresse.</p>
+        <a class="btn btn--quiet" href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>
       </section>
     </div>
   </div>
@@ -377,7 +378,7 @@ html:not([lang="en"]) .sub-hero h1 { font-size: clamp(2.5rem, 7vw, 7rem); }
       </ul>
     </nav>
     <p>Die 29. Internationale Konferenz für Pflegephilosophie an der Charité in Berlin und online, 28.–30. Juli 2027. In Zusammenarbeit mit der <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
-    <p>Fragen? <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a>.</p>
+    <p>Unter <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a> erreichen Sie das gesamte Organisationskomitee. Für Partnerschaften schreiben Sie an <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
     <p><a href="/de/privacy/">Datenschutz</a> <a href="/de/impressum/">Impressum</a></p>
 
   </div>
