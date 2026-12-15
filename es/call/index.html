@@ -400,8 +400,25 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .public-nav ul { gap: 0 var(--space-md); }
   .public-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.stats-choice { background: var(--color-paper-3); border-bottom: var(--rule-bar) solid; }
+.stats-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); padding-block: var(--space-md); }
+.stats-inner p { flex: 1 1 auto; max-width: 90ch; font-size: var(--text-sm); line-height: 1.5; }
+.stats-inner strong { font-family: var(--font-display); font-size: var(--text-md); margin-inline-end: var(--space-2xs); }
+.stats-buttons { display: grid; grid-template-columns: repeat(2, minmax(7rem, 1fr)); flex: none; gap: var(--space-sm); }
+.stats-buttons button { min-height: 44px; padding: var(--space-xs) var(--space-md); color: inherit; background: transparent; border: var(--rule-bar) solid; font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
+.stats-buttons button:hover, .stats-buttons button:focus-visible { background: var(--color-ink); color: var(--color-paper-3); border-color: var(--color-ink); }
+#stats-settings { background: none; border: none; color: inherit; cursor: pointer; font-size: var(--text-sm); padding: var(--space-sm) 0; min-height: 44px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+#stats-settings:hover { text-decoration-thickness: 3px; }
+#stats-slot .stats-choice { border: var(--rule-bar) solid; max-width: 62rem; }
+#stats-slot .stats-inner { padding: var(--space-md); }
+@media (max-width: 48rem) {
+  .stats-inner { flex-direction: column; align-items: start; gap: var(--space-sm); padding-block: var(--space-sm); }
+  .stats-buttons { width: min(100%, 22rem); grid-template-columns: 1fr 1fr; }
+  .stats-buttons button { padding-inline: var(--space-xs); overflow-wrap: anywhere; }
+}
 
 </style>
+<script defer="" src="/statistics.js?v=024daf59677a"></script>
 
 <link rel="alternate" hreflang="en" href="https://ipons2027.com/call/">
 <link rel="alternate" hreflang="de" href="https://ipons2027.com/de/call/">
@@ -437,6 +454,16 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     </nav>
   </div>
 </header>
+<aside id="stats-choice" class="stats-choice" aria-labelledby="stats-question" hidden="">
+  <div class="container stats-inner">
+    <p><strong id="stats-question">¿Podemos contar su visita?</strong> Con su permiso, usamos Google Apps Script para contar visitas, páginas vistas y algunos clics. Este navegador guarda su elección durante 180 días. <a href="/es/privacy/#statistics">Cómo funciona</a></p>
+    <div class="stats-buttons">
+      <button type="button" id="stats-decline">Rechazar</button>
+      <button type="button" id="stats-allow">Aceptar</button>
+    </div>
+  </div>
+</aside>
+
 
 <main id="main">
   <section class="sub-hero">
@@ -623,6 +650,9 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     <p>El 29.º Congreso Internacional de Filosofía de la Enfermería, en Charité, Berlín, y en línea, del 28 al 30 de julio de 2027. En colaboración con la <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
     <p>Puede escribir a todo el comité organizador a <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a>. Para propuestas de colaboración, escriba a <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
     <p><a href="/es/privacy/">Privacidad</a> <a href="/es/impressum/">Aviso legal</a></p>
+    <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Estadísticas de visitas <span id="stats-on" hidden="">· Activadas</span><span id="stats-off" hidden="">· Desactivadas</span></button>
+    <p id="stats-unavailable" role="status" hidden="">Las estadísticas están desactivadas porque este navegador no ha podido guardar su elección.</p>
+    <div id="stats-slot"></div>
 
   </div>
 </footer>

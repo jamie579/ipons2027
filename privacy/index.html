@@ -257,8 +257,25 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .public-nav ul { gap: 0 var(--space-md); }
   .public-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.stats-choice { background: var(--color-paper-3); border-bottom: var(--rule-bar) solid; }
+.stats-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); padding-block: var(--space-md); }
+.stats-inner p { flex: 1 1 auto; max-width: 90ch; font-size: var(--text-sm); line-height: 1.5; }
+.stats-inner strong { font-family: var(--font-display); font-size: var(--text-md); margin-inline-end: var(--space-2xs); }
+.stats-buttons { display: grid; grid-template-columns: repeat(2, minmax(7rem, 1fr)); flex: none; gap: var(--space-sm); }
+.stats-buttons button { min-height: 44px; padding: var(--space-xs) var(--space-md); color: inherit; background: transparent; border: var(--rule-bar) solid; font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
+.stats-buttons button:hover, .stats-buttons button:focus-visible { background: var(--color-ink); color: var(--color-paper-3); border-color: var(--color-ink); }
+#stats-settings { background: none; border: none; color: inherit; cursor: pointer; font-size: var(--text-sm); padding: var(--space-sm) 0; min-height: 44px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+#stats-settings:hover { text-decoration-thickness: 3px; }
+#stats-slot .stats-choice { border: var(--rule-bar) solid; max-width: 62rem; }
+#stats-slot .stats-inner { padding: var(--space-md); }
+@media (max-width: 48rem) {
+  .stats-inner { flex-direction: column; align-items: start; gap: var(--space-sm); padding-block: var(--space-sm); }
+  .stats-buttons { width: min(100%, 22rem); grid-template-columns: 1fr 1fr; }
+  .stats-buttons button { padding-inline: var(--space-xs); overflow-wrap: anywhere; }
+}
 
 </style>
+<script defer="" src="/statistics.js?v=024daf59677a"></script>
 
 <link rel="alternate" hreflang="en" href="https://ipons2027.com/privacy/">
 <link rel="alternate" hreflang="de" href="https://ipons2027.com/de/privacy/">
@@ -294,6 +311,16 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     </nav>
   </div>
 </header>
+<aside id="stats-choice" class="stats-choice" aria-labelledby="stats-question" hidden="">
+  <div class="container stats-inner">
+    <p><strong id="stats-question">May we count your visit?</strong> With your permission, we use Google Apps Script to count visits, pages viewed and selected clicks. This browser remembers your choice for 180 days. <a href="/privacy/#statistics">How it works</a></p>
+    <div class="stats-buttons">
+      <button type="button" id="stats-decline">Decline</button>
+      <button type="button" id="stats-allow">Allow</button>
+    </div>
+  </div>
+</aside>
+
 
 <main id="main" class="doc">
   <div class="container">
@@ -311,7 +338,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 <h2>3. This website</h2>
 <h3>3.1 Visiting the site</h3>
 <p>This site is hosted on GitHub Pages (GitHub, Inc., a Microsoft company, USA). When you open a page, GitHub’s servers receive your IP address and the technical details your browser sends, and keep them in server logs under GitHub’s own terms. We do not see these logs.</p>
-<p>The site sets no cookies, uses no analytics or tracking, and loads its fonts from its own server, not from a third party.</p>
+<p>The site sets no cookies and hosts its own fonts. You can use every page without agreeing to visitor statistics.</p>
 <p>Because GitHub is based in the USA, your IP address is transferred there when you open a page. Legal basis: Art. 6(1)(f) GDPR, our interest in running and securing the website.</p>
 <h3>3.2 Writing to us</h3>
 <p>We use your email address and message to answer your enquiry. Legal basis: Art. 6(1)(a) GDPR, or Art. 6(1)(b) if we are in contact about you taking part. We delete the correspondence when the matter is closed, unless it concerns a submission, in which case section 4.5 applies.</p>
@@ -321,6 +348,13 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 <li><a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a> goes only to Jamie B. Smith and Eva Willis for sponsorship and partnership enquiries.</li>
 <li><a href="mailto:ipons2027@ipons2027.com">ipons2027@ipons2027.com</a> goes only to the conference convenor, Jamie B. Smith, at Charité. Use this address for access needs, billing or other personal matters.</li>
 </ul>
+
+<h3 id="statistics">Optional visitor statistics</h3>
+<p>We ask for your consent to understand which conference information people use and which announcements reach them. Choose “Allow” or “Decline”. You can change your choice at any time using “Visitor statistics” at the foot of any page. We respect Do Not Track and Global Privacy Control.</p>
+<p>Your browser stores your choice locally for 180 days. If you agree, it also remembers the last activity time, the source and campaign categories and whether you have already interacted during this visit. A visit ends after 30 minutes of inactivity or at midnight in Berlin. Declining clears this visit information and stops further counting.</p>
+<p>After you agree, the browser sends Google Apps Script numeric codes for the page, language, approximate screen width, source or campaign category, time since a previous visit in days (up to 90), and selected link clicks. These include the submission form, partner and committee email links, booking, travel, membership and language links. We do not collect form answers, email contents, full URLs or visitor IDs.</p>
+<p>Google receives your IP address and technical request information to provide the service and may process them outside the European Economic Area. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. Our counter keeps daily totals only. It discards totals older than 365 days when it next records a new day. We cannot identify individual visits in these totals.</p>
+<p>We rely on your consent for optional statistics under Art. 6(1)(a) GDPR and section 25(1) TDDDG.</p>
 
 <h2>4. Making a submission</h2>
 <p>Submissions are collected with Microsoft Forms in Charité’s Microsoft 365.</p>
@@ -370,6 +404,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 <p>You have the right to complain to a supervisory authority. For Charité this is the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, Germany, telephone +49 30 13889-0, mailbox@datenschutz-berlin.de.</p>
 
 <h2>6. Changes</h2>
+<p>Version 4, 15 December 2026. We added optional visitor statistics and explained how to change your choice.</p>
 <p>Version 3, 15 December 2026. We updated the email addresses and explained who receives general, partnership and personal enquiries.</p>
 <p>Version 2, 18 November 2026. Added details collected for poster, postcard and provocation submissions; presentation-language preferences and English presentation options for planning sessions; and an optional request for earlier review for a visa or funding application to help organise review timing. We will update this notice if how we use your data changes, and say here what changed.</p>
 
@@ -403,6 +438,9 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     <p>The 29th International Nursing Philosophy Conference, at Charité, Berlin, and online, 28–30 July 2027. In association with the <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
     <p>Email the full organising committee at <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a>. For partnerships, write to <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
     <p><a href="/privacy/">Privacy</a> <a href="/impressum/">Impressum</a></p>
+    <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Visitor statistics <span id="stats-on" hidden="">· On</span><span id="stats-off" hidden="">· Off</span></button>
+    <p id="stats-unavailable" role="status" hidden="">Statistics are off because this browser could not save your choice.</p>
+    <div id="stats-slot"></div>
 
   </div>
 </footer>

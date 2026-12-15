@@ -257,8 +257,25 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .public-nav ul { gap: 0 var(--space-md); }
   .public-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.stats-choice { background: var(--color-paper-3); border-bottom: var(--rule-bar) solid; }
+.stats-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); padding-block: var(--space-md); }
+.stats-inner p { flex: 1 1 auto; max-width: 90ch; font-size: var(--text-sm); line-height: 1.5; }
+.stats-inner strong { font-family: var(--font-display); font-size: var(--text-md); margin-inline-end: var(--space-2xs); }
+.stats-buttons { display: grid; grid-template-columns: repeat(2, minmax(7rem, 1fr)); flex: none; gap: var(--space-sm); }
+.stats-buttons button { min-height: 44px; padding: var(--space-xs) var(--space-md); color: inherit; background: transparent; border: var(--rule-bar) solid; font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
+.stats-buttons button:hover, .stats-buttons button:focus-visible { background: var(--color-ink); color: var(--color-paper-3); border-color: var(--color-ink); }
+#stats-settings { background: none; border: none; color: inherit; cursor: pointer; font-size: var(--text-sm); padding: var(--space-sm) 0; min-height: 44px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+#stats-settings:hover { text-decoration-thickness: 3px; }
+#stats-slot .stats-choice { border: var(--rule-bar) solid; max-width: 62rem; }
+#stats-slot .stats-inner { padding: var(--space-md); }
+@media (max-width: 48rem) {
+  .stats-inner { flex-direction: column; align-items: start; gap: var(--space-sm); padding-block: var(--space-sm); }
+  .stats-buttons { width: min(100%, 22rem); grid-template-columns: 1fr 1fr; }
+  .stats-buttons button { padding-inline: var(--space-xs); overflow-wrap: anywhere; }
+}
 
 </style>
+<script defer="" src="/statistics.js?v=024daf59677a"></script>
 
 <link rel="alternate" hreflang="en" href="https://ipons2027.com/privacy/">
 <link rel="alternate" hreflang="de" href="https://ipons2027.com/de/privacy/">
@@ -294,6 +311,16 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     </nav>
   </div>
 </header>
+<aside id="stats-choice" class="stats-choice" aria-labelledby="stats-question" hidden="">
+  <div class="container stats-inner">
+    <p><strong id="stats-question">Dürfen wir Ihren Besuch zählen?</strong> Mit Ihrer Zustimmung zählen wir über Google Apps Script Besuche, Seitenaufrufe und ausgewählte Klicks. Dieser Browser speichert Ihre Entscheidung 180 Tage lang. <a href="/de/privacy/#statistics">So funktioniert es</a></p>
+    <div class="stats-buttons">
+      <button type="button" id="stats-decline">Ablehnen</button>
+      <button type="button" id="stats-allow">Zulassen</button>
+    </div>
+  </div>
+</aside>
+
 
 <main id="main" class="doc">
   <div class="container">
@@ -311,7 +338,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 <h2>3. Diese Website</h2>
 <h3>3.1 Besuch der Website</h3>
 <p>Diese Website wird auf GitHub Pages gehostet (GitHub, Inc., ein Microsoft-Unternehmen, USA). Wenn Sie eine Seite öffnen, erhalten die Server von GitHub Ihre IP-Adresse und die technischen Angaben, die Ihr Browser übermittelt. GitHub speichert diese nach seinen eigenen Bedingungen in Serverprotokollen. Wir haben keinen Zugriff auf diese Protokolle.</p>
-<p>Die Website setzt keine Cookies ein, verwendet keine Analyse- oder Trackingdienste und lädt ihre Schriftarten vom eigenen Server, nicht von einem Drittanbieter.</p>
+<p>Die Website setzt keine Cookies und stellt ihre Schriftarten selbst bereit. Sie können alle Seiten nutzen, ohne der Besuchsstatistik zuzustimmen.</p>
 <p>Da GitHub seinen Sitz in den USA hat, wird Ihre IP-Adresse beim Öffnen einer Seite dorthin übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, unser Interesse am Betrieb und an der Sicherheit der Website.</p>
 <h3>3.2 Wenn Sie uns schreiben</h3>
 <p>Wir verwenden Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre Anfrage zu beantworten. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO oder Art. 6 Abs. 1 lit. b, wenn es um Ihre Teilnahme geht. Wir löschen die Korrespondenz, sobald das Anliegen abgeschlossen ist. Betrifft sie eine Einreichung, gilt stattdessen Abschnitt 4.5.</p>
@@ -321,6 +348,13 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 <li>Anfragen zu Sponsoring und Partnerschaften an <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a> erhalten nur Jamie B. Smith und Eva Willis.</li>
 <li>Unter <a href="mailto:ipons2027@ipons2027.com">ipons2027@ipons2027.com</a> erreichen Sie ausschließlich den Konferenzleiter Jamie B. Smith an der Charité. Nutzen Sie diese Adresse für Fragen zur Barrierefreiheit, zur Rechnungsstellung oder für andere persönliche Anliegen.</li>
 </ul>
+
+<h3 id="statistics">Freiwillige Besuchsstatistik</h3>
+<p>Wir bitten um Ihre Einwilligung, um zu erfahren, welche Informationen zur Konferenz genutzt werden und welche Ankündigungen Interessierte erreichen. Wählen Sie „Zulassen“ oder „Ablehnen“. Sie können Ihre Entscheidung jederzeit über „Besuchsstatistik“ am Ende jeder Seite ändern. Wir beachten die Browsersignale Do Not Track und Global Privacy Control.</p>
+<p>Ihr Browser speichert Ihre Entscheidung 180 Tage lang lokal. Wenn Sie zustimmen, merkt er sich auch den Zeitpunkt der letzten Aktivität, die Herkunfts- und Kampagnenkategorie und ob Sie sich während des Besuchs bereits auf der Seite weiterbewegt oder einen erfassten Link angeklickt haben. Ein Besuch endet nach 30 Minuten Inaktivität oder um Mitternacht Berliner Zeit. Wenn Sie ablehnen, werden diese Besuchsdaten gelöscht und die Zählung endet.</p>
+<p>Nach Ihrer Zustimmung sendet der Browser numerische Codes an Google Apps Script. Sie stehen für Seite, Sprache, ungefähre Bildschirmbreite, Herkunfts- oder Kampagnenkategorie, Abstand zum vorherigen Besuch in Tagen (bis zu 90) und ausgewählte Klicks. Dazu gehören Links zum Einreichungsformular, zu den E-Mail-Adressen für Partnerschaften und für das Komitee, zu Buchung, Anreise, Mitgliedschaft und Sprachwahl. Wir erfassen keine Formularantworten, E-Mail-Inhalte, vollständigen URLs oder Besucherkennungen.</p>
+<p>Google erhält für diesen Dienst Ihre IP-Adresse und technische Anfragedaten und kann diese außerhalb des Europäischen Wirtschaftsraums verarbeiten. Näheres steht in der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>. Unser Zähler speichert nur Tagessummen. Summen, die älter als 365 Tage sind, werden beim nächsten Eintrag für einen neuen Tag entfernt. Aus diesen Summen können wir einzelne Besuche nicht identifizieren.</p>
+<p>Rechtsgrundlage für die freiwillige Statistik ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.</p>
 
 <h2>4. Einen Beitrag einreichen</h2>
 <p>Einreichungen werden mit Microsoft Forms innerhalb von Microsoft 365 der Charité erfasst.</p>
@@ -370,6 +404,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 <p>Sie haben das Recht, sich bei einer Aufsichtsbehörde zu beschweren. Für die Charité ist dies die Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, Deutschland, Telefon +49 30 13889-0, mailbox@datenschutz-berlin.de.</p>
 
 <h2>6. Änderungen</h2>
+<p>Version 4, 15. Dezember 2026. Wir haben die freiwillige Besuchsstatistik ergänzt und erklärt, wie Sie Ihre Entscheidung ändern können.</p>
 <p>Version 3, 15. Dezember 2026. Wir haben die E-Mail-Adressen aktualisiert und erläutert, wer allgemeine Anfragen, Anfragen zu Partnerschaften und persönliche Anliegen erhält.</p>
 <p>Version 2, 18. November 2026. Ergänzt wurden Angaben zu Einreichungen von Postern, Postkarten und Provokationen; Präferenzen zur Vortragssprache und Möglichkeiten zum Vortragen auf Englisch für die Sitzungsplanung; sowie eine freiwillige Bitte um frühere Begutachtung für einen Visum- oder Förderantrag zur zeitlichen Planung der Begutachtung. Wenn sich die Nutzung Ihrer Daten ändert, aktualisieren wir diese Hinweise und erläutern hier die Änderungen.</p>
 
@@ -403,6 +438,9 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
     <p>Die 29. Internationale Konferenz für Pflegephilosophie an der Charité in Berlin und online, 28.–30. Juli 2027. In Zusammenarbeit mit der <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
     <p>Unter <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a> erreichen Sie das gesamte Organisationskomitee. Für Partnerschaften schreiben Sie an <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
     <p><a href="/de/privacy/">Datenschutz</a> <a href="/de/impressum/">Impressum</a></p>
+    <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Besuchsstatistik <span id="stats-on" hidden="">· Ein</span><span id="stats-off" hidden="">· Aus</span></button>
+    <p id="stats-unavailable" role="status" hidden="">Die Statistik bleibt ausgeschaltet, weil dieser Browser Ihre Auswahl nicht speichern konnte.</p>
+    <div id="stats-slot"></div>
 
   </div>
 </footer>
