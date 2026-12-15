@@ -1,8 +1,9 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yizZtPMdSs34W/pzFEDQ/zQbqmhV630Bg/YPGzDoSn4='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yizZtPMdSs34W/pzFEDQ/zQbqmhV630Bg/YPGzDoSn4='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <title>IPONS 2027 · Committee statistics</title><style>
 :root{--ink:#1d1b19;--muted:#595854;--paper:#f5f3ed;--white:#fffefa;--line:#dbd9d1;--blue:#233eb8;--lilac:#b8a5fb;--lime:#d6f775;--green:#006646;--red:#a53320}
 *{box-sizing:border-box}
@@ -115,7 +116,7 @@ footer{padding:15px 0 24px;border-top:1px solid var(--line);font-size:12px;color
 #sign-in{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .entry{flex:1;display:grid;place-items:center;padding:clamp(24px,6vh,80px) 0}
 .entry-card{width:min(100%,472px);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--white);box-shadow:5px 5px 0 var(--ink)}
-.entry-art{position:relative;background:var(--lilac);height:clamp(86px,15vh,138px);border-bottom:1.5px solid var(--ink)}
+.entry-art{position:relative;background:var(--lilac);aspect-ratio:3.5;min-height:86px;border-bottom:1.5px solid var(--ink)}
 .entry-art svg{display:block;width:100%;height:100%}
 .entry-art .tag{position:absolute;top:15px;left:18px;border:1px solid var(--ink)}
 .entry-inner{padding:clamp(19px,5vw,36px)}
@@ -151,8 +152,8 @@ footer{padding:15px 0 24px;border-top:1px solid var(--line);font-size:12px;color
       <div class="entry-art" aria-hidden="true">
         <svg viewBox="0 0 330 138" preserveAspectRatio="xMidYMid slice" fill="none">
           <path stroke="#1d1b19" opacity=".18" d="M0 24h330M0 60h330M0 96h330M0 132h330M20 0v138M76 0v138M132 0v138M188 0v138M244 0v138M300 0v138"/>
-          <path d="M-5 134 76 74 132 95 226 23 300 44 345 1" stroke="#233eb8" stroke-width="7" stroke-linejoin="round"/>
-          <g fill="#d6f775" stroke="#1d1b19" stroke-width="2.2"><circle cx="76" cy="74" r="8"/><circle cx="132" cy="95" r="8"/><circle cx="226" cy="23" r="8"/><circle cx="300" cy="44" r="8"/></g>
+          <path d="M-5 134 76 74 132 95 226 38 300 57 345 1" stroke="#233eb8" stroke-width="7" stroke-linejoin="round"/>
+          <g fill="#d6f775" stroke="#1d1b19" stroke-width="2.2"><circle cx="76" cy="74" r="8"/><circle cx="132" cy="95" r="8"/><circle cx="226" cy="38" r="8"/><circle cx="300" cy="57" r="8"/></g>
         </svg>
         <span class="tag">Organising committee</span>
       </div>

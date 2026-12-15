@@ -153,7 +153,9 @@
     const value = choice();
     byId('on').hidden = value !== 'yes';
     byId('off').hidden = value === 'yes';
-    settings.hidden = unavailable || privacySignal();
+    const signal = privacySignal();
+    settings.hidden = unavailable || signal;
+    if (byId('signal')) byId('signal').hidden = !signal || unavailable;
     if (value !== 'yes') viewed = false;
     if (settings.hidden) { forget(visitKey); managing = false; }
     panel.hidden = !managing && !!value;
