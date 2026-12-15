@@ -1,0 +1,646 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yizZtPMdSs34W/pzFEDQ/zQbqmhV630Bg/YPGzDoSn4='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>IPONS 2027 · Committee statistics</title><style>
+:root{--ink:#1d1b19;--muted:#595854;--paper:#f5f3ed;--white:#fffefa;--line:#dbd9d1;--blue:#233eb8;--lilac:#b8a5fb;--lime:#d6f775;--green:#006646;--red:#a53320}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #7352e2;outline-offset:3px}
+.wrap{width:min(1216px,94%);margin:auto}
+header{border-bottom:1px solid var(--ink)}
+.top,.row,.tools,.ident,.range,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top,.row{justify-content:space-between}
+.top{padding:16px 0}
+.ident{gap:10px;font-weight:800;letter-spacing:-.03em;font-size:20px}
+.ident svg{background:var(--blue);width:32px;height:32px}
+.tag,.eyebrow,.metric h2,th,.input-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tag{padding:4px 8px;background:var(--lime);color:var(--ink);letter-spacing:.06em}
+.top nav{font-size:13px;font-weight:600;gap:20px}
+main{padding:30px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.2vw,55px);line-height:1.04;letter-spacing:-.055em;font-weight:720}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.04em}
+h3{font-size:16px;margin:12px 0 5px}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0;background:var(--white);border:1px solid #908f89;border-radius:4px;padding:9px 11px;font-size:14px;min-height:40px}
+button,select{cursor:pointer}
+button{font-weight:620;border-color:var(--ink)}
+button.primary{color:#fff;background:var(--ink)}
+button:hover{background:#e5e2db}
+button.primary:hover{background:var(--blue)}
+button:disabled{opacity:.55;cursor:default}
+.small,.meta,.note,.empty,.control small{color:var(--muted);font-size:13px}
+.eyebrow{color:var(--blue);margin-bottom:8px}
+.meta{margin-top:7px}
+.tools,.range{gap:8px}
+#dateRange{font-weight:650}
+#custom{justify-content:flex-end;margin:12px 0}
+[hidden]{display:none!important}
+#problem{color:var(--red);margin:8px 0}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 16px;gap:1px;background:var(--ink);border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.metric{padding:20px 21px;background:var(--white)}
+.metric:first-child{background:var(--blue);color:#fff}
+.metric:first-child p{color:#f3f4ff}
+.metric strong{display:block;font-weight:650;font-size:clamp(35px,4vw,48px);letter-spacing:-.05em;line-height:1.2;margin:8px 0 6px}
+.metric p{font-size:13px}
+.metric:not(:first-child) p{color:var(--muted)}
+.change{display:block;margin-top:5px;font-weight:600}
+.up{color:var(--green)}.down{color:var(--red)}
+.metric:first-child .change{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.grid.wide{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr)}
+.box{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:22px;min-width:0;break-inside:avoid}
+.box>.note,.box>p.small{margin-top:7px}
+.box>h2+.small{margin-bottom:14px}
+.box.search{background:#e4defb;border:1px solid #c9bee9}
+.search h2{margin-bottom:6px}
+.search-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 15px;margin-top:15px}
+.search-facts strong{display:block;font-size:28px;line-height:1.1;letter-spacing:-.035em}
+.search-facts span{font-size:13px}
+.search .small{color:#464057}
+.search .note{color:#413a52;margin:18px 0 12px}
+.search a{font-size:14px;font-weight:680}
+#overview{align-items:flex-end}
+#trendSelect{font-size:13px;padding:4px 8px;min-height:34px}
+#plot{padding-top:10px}
+#plot svg{display:block;width:100%;height:auto;overflow:visible}
+#plot rect.data{fill:var(--blue);cursor:pointer}
+#plot rect.data:hover,#plot rect.data:focus{fill:#7869b7}
+.plot-detail{font-size:13px;min-height:20px;color:var(--muted);margin:6px 0}
+.empty{padding:18px 0}
+.waiting{background:repeating-linear-gradient(0deg,#f8f7f2,#f8f7f2 39px,#e6e4dc 39px,#e6e4dc 40px);padding:24px;min-height:180px;display:grid;place-content:center;justify-items:center;text-align:center;border-radius:4px}
+.waiting p{max-width:45ch;font-size:14px;margin-top:5px;color:var(--muted)}
+.waiting strong{font-size:19px;letter-spacing:-.03em}
+.waiting a{font-weight:650;color:var(--blue)}
+.plot-summary{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13px;padding:13px 0 0;margin-top:10px;border-top:1px solid var(--line)}
+.plot-summary strong{font-size:16px}
+.scroller{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 2px;text-align:right;vertical-align:middle;border-bottom:1px solid #e7e5df;white-space:nowrap}
+th{color:var(--muted);font-size:10px}
+th:first-child,td:first-child{text-align:left;white-space:normal;width:45%;overflow-wrap:anywhere}
+tr:last-child td{border-bottom:none}
+td a{text-decoration-color:#afb2ba}
+td strong{font-weight:700}
+td .bar{display:block;height:4px;border-radius:4px;margin-top:5px;background:#ece9e2}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.stat-list{display:grid;gap:12px;margin:16px 0 3px}
+.item{display:grid;gap:4px 10px;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:14px}
+.item .bar{grid-column:1/-1;background:#ece9e2;display:block;height:6px;border-radius:4px}
+.item small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.breakdowns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:16px}
+#hours .bar i{background:#8463d0}
+#builder{margin:16px 0;background:#edeae1;border:1px solid #d5d1c5}
+#builder p{max-width:86ch}
+#builder .fields{display:grid;grid-template-columns:1.3fr .8fr 1fr 1fr;gap:14px;margin-top:16px}
+label.control{display:grid;gap:5px;min-width:0}
+.input-label{color:var(--muted)}
+.copy{margin-top:14px;display:flex;gap:10px}
+.copy input{flex:1;font-family:ui-monospace,monospace;font-size:13px}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+summary{font-weight:650;cursor:pointer;font-size:14px}
+details p{max-width:90ch;font-size:14px;margin-top:8px}
+#history{max-height:360px;overflow:auto}
+#history th:first-child,#history td:first-child{width:auto;white-space:nowrap}
+#history th{position:sticky;top:0;background:var(--white)}
+footer{padding:15px 0 24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:900px){.grid.wide{grid-template-columns:1fr}.search-facts{grid-template-columns:repeat(4,1fr)}.metric{padding:16px}.box{padding:18px}.breakdowns{gap:18px}}
+@media(max-width:730px){.wrap{width:calc(100% - 32px)}.grid,.breakdowns{grid-template-columns:1fr}.breakdowns{gap:26px}#metrics,#builder .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:15px 12px}.metric h2{font-size:10px}.top{padding:12px 0}.top nav{gap:14px}.top,.row{gap:10px}.box{padding:16px}.tools{margin-top:5px}.tools>*{font-size:13px}#custom{justify-content:flex-start}.search-facts{grid-template-columns:1fr 1fr}.copy{flex-wrap:wrap}.copy input{flex-basis:100%}.control select{width:100%}td,th{padding:9px 4px}main{padding:22px 0}.plot-summary{gap:10px 18px}.waiting{padding:18px 10px}#plot svg{min-height:130px}}
+@media(max-width:390px){#builder .fields{grid-template-columns:1fr}.tools{gap:5px}.tools>*{padding:8px}.box{padding:13px}}
+@media print{body{background:white}.tools,.top nav,#builder,button,#custom,details{display:none!important}.box,.metric{break-inside:avoid}.metric:first-child,.metric:first-child p{color:var(--ink);background:white}.grid{display:block}.grid .box{margin:12px 0}.wrap{width:100%}}
+[hidden]{display:none!important}
+#sign-in{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.entry{flex:1;display:grid;place-items:center;padding:clamp(24px,6vh,80px) 0}
+.entry-card{width:min(100%,472px);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--white);box-shadow:5px 5px 0 var(--ink)}
+.entry-art{position:relative;background:var(--lilac);height:clamp(86px,15vh,138px);border-bottom:1.5px solid var(--ink)}
+.entry-art svg{display:block;width:100%;height:100%}
+.entry-art .tag{position:absolute;top:15px;left:18px;border:1px solid var(--ink)}
+.entry-inner{padding:clamp(19px,5vw,36px)}
+.entry-inner h1{font-size:clamp(32px,5vw,44px);margin-bottom:10px}
+.entry-inner form{margin:24px 0 16px}
+.entry-inner label{display:block;margin-bottom:6px;font-weight:650;font-size:14px}
+.key-row{display:flex;gap:8px}
+.key-row input{width:100%;border-color:var(--ink);font-size:17px}
+.key-row button{min-width:72px}
+#enter{width:100%;margin-top:16px;min-height:48px;display:flex;justify-content:space-between;align-items:center;font-size:16px;padding:8px 16px;background:var(--blue)}
+#enter:hover{background:var(--ink)}
+#enter span{font-size:22px;line-height:1}
+#entry-error{font-weight:620;font-size:14px;margin-top:12px;color:var(--red)}
+#signout{font-size:13px;min-height:36px;padding:5px 11px}
+@media print{
+  #sign-in,.links,.tools,#builder,#custom,#methods,footer,.plot-detail,button{display:none!important}
+  .wrap{width:100%}
+  .box,#metrics,.breakdowns{break-inside:avoid}
+  #metrics .metric{color:var(--ink);background:white}
+  .metric,.metric *{color:var(--ink)!important}
+  .box,body{background:white}
+  .grid{grid-template-columns:1fr 1fr}
+  .scroller{max-height:none;overflow:visible}
+}
+</style></head><body>
+<div id="sign-in">
+  <header><div class="wrap top">
+    <div class="ident"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 23 12 14 17 18 26 6" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="26" cy="6" r="3" fill="#d6f775"/></svg>IPONS 2027</div>
+    <nav><a href="/">Conference website ↗</a></nav>
+  </div></header>
+  <main class="wrap entry">
+    <div class="entry-card">
+      <div class="entry-art" aria-hidden="true">
+        <svg viewBox="0 0 330 138" preserveAspectRatio="xMidYMid slice" fill="none">
+          <path stroke="#1d1b19" opacity=".18" d="M0 24h330M0 60h330M0 96h330M0 132h330M20 0v138M76 0v138M132 0v138M188 0v138M244 0v138M300 0v138"/>
+          <path d="M-5 134 76 74 132 95 226 23 300 44 345 1" stroke="#233eb8" stroke-width="7" stroke-linejoin="round"/>
+          <g fill="#d6f775" stroke="#1d1b19" stroke-width="2.2"><circle cx="76" cy="74" r="8"/><circle cx="132" cy="95" r="8"/><circle cx="226" cy="23" r="8"/><circle cx="300" cy="44" r="8"/></g>
+        </svg>
+        <span class="tag">Organising committee</span>
+      </div>
+      <div class="entry-inner">
+        <h1>Website traffic</h1>
+        <p>Enter the committee passphrase to see visits, traffic sources and what people clicked.</p>
+        <form id="access" method="post" autocomplete="off">
+          <label for="key">Passphrase</label>
+          <div class="key-row"><input id="key" type="password" maxlength="160" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint">
+            <button type="button" id="reveal" aria-pressed="false" aria-controls="key">Show</button>
+          </div>
+          <p id="entry-error" role="alert" hidden></p>
+          <button type="submit" class="primary" id="enter" disabled>View statistics <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="small" id="hint">No Google account needed. Access lasts 30 minutes. Use <strong>Sign out</strong> when you finish on a shared device.</p>
+        <noscript>Enable JavaScript to sign in.</noscript>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap row"><strong>Berlin &amp; online · 28–30 July 2027</strong><a href="/privacy/#statistics">About visitor statistics</a></div></footer>
+</div>
+
+<div id="report-root" hidden></div><template id="dashboard-template">
+<header><div class="wrap top">
+  <div class="ident"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 23 12 14 17 18 26 6" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="26" cy="6" r="3" fill="#d6f775"/></svg>IPONS 2027<span class="tag">Committee</span></div>
+  <nav class="links" aria-label="Report links"><a href="#breakdown">Traffic sources</a><a href="#builder">Link builder</a><a href="https://ipons2027.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a><button id="signout" type="button">Sign out</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="row" id="overview">
+    <div><p class="eyebrow">Berlin &amp; online · 28–30 July 2027</p><h1>Website traffic</h1>
+    <p class="meta" id="dateRange"></p></div>
+    <div class="tools">
+      <select aria-label="Reporting period" id="period">
+        <option value="1">Today</option><option value="yesterday">Yesterday</option>
+        <option value="7">Last 7 days</option><option value="28" selected>Last 28 days</option>
+        <option value="90">Last 90 days</option><option value="custom">Custom dates</option>
+      </select>
+      <button id="refresh" type="button">Refresh</button><button id="export" class="primary" type="button">Export CSV</button>
+    </div>
+  </div>
+  <div class="range" id="custom" hidden><label>From <input id="from" type="date"></label><label>To <input id="to" type="date"></label><button id="apply" type="button">Apply dates</button></div>
+  <p id="problem" role="alert" hidden></p>
+  <p class="meta" id="coverage" aria-live="polite"></p>
+  <section id="metrics" aria-label="Main figures"></section>
+  <div class="grid wide">
+    <section class="box">
+      <div class="row"><h2>Daily traffic</h2><select aria-label="Chart metric" id="trendSelect">
+        <option value="visits">Visits</option><option value="visitors">Daily visitors</option><option value="views">Page views</option><option value="goals">Visits with key clicks</option>
+      </select></div>
+      <div id="plot"></div>
+      <div id="point" class="plot-detail" aria-live="polite"></div>
+      <div id="quality" class="plot-summary"></div>
+      <details><summary>Daily figures</summary><div id="history" class="scroller"></div></details>
+    </section>
+    <section class="box search">
+      <p class="eyebrow">Google Search · historical snapshot</p>
+      <h2>Before the counter</h2>
+      <p class="small">18 November – 13 December 2026</p>
+      <div class="search-facts">
+        <div><strong data-search="0"></strong><span>Search clicks</span></div>
+        <div><strong data-search="1"></strong><span>Impressions</span></div>
+        <div><strong data-search="2"></strong><span>Click-through rate</span></div>
+        <div><strong data-search="3"></strong><span>Average position</span></div>
+      </div>
+      <p class="note" data-search="4"></p>
+
+    </section>
+  </div>
+  <div class="grid" id="breakdown">
+    <section class="box"><h2>Traffic sources</h2><p class="small">Where each visit started. Direct includes links with no source information.</p><div id="sources" class="scroller"></div></section>
+    <section class="box"><h2>Campaigns</h2><p class="small">Which announcements led to visits and key clicks. <a href="#builder">Create a link</a></p><div id="campaigns" class="scroller"></div></section>
+    <section class="box"><h2>Pages people read</h2><p class="small">All languages combined. Entries count the first page of a visit.</p><div id="pages" class="scroller"></div></section>
+    <section class="box"><h2>What people clicked</h2><p class="small">A click shows interest. Only the form, mail or booking service can confirm completion.</p><div id="clicks" class="stat-list"></div></section>
+  </div>
+  <div class="box breakdowns">
+    <section><h2>Page languages</h2><p class="small">Share of page views</p><div id="languages" class="stat-list"></div></section>
+    <section><h2>Screen sizes</h2><p class="small">Browser width at the start of each visit</p><div id="widths" class="stat-list"></div></section>
+    <section><h2>Time of day</h2><p class="small">Visits by start time in Berlin</p><div id="hours" class="stat-list"></div></section>
+  </div>
+  <section class="box" id="builder">
+    <h2>Campaign link builder</h2>
+    <p class="small">Choose a destination and where you plan to share it. Use a different source for each channel so you can compare results. The link carries no recipient details.</p>
+    <div class="fields">
+      <label class="control"><span class="input-label">Page</span><select id="target"></select></label>
+      <label class="control"><span class="input-label">Language</span><select id="lang"></select></label>
+      <label class="control"><span class="input-label">Source</span><select id="via"></select></label>
+      <label class="control"><span class="input-label">Campaign</span><select id="campaign"></select></label>
+    </div>
+    <div class="copy"><input aria-label="Campaign URL" readonly id="url"><button class="primary" id="copy" type="button">Copy link</button></div>
+    <p id="copied" role="status" class="small"></p>
+  </section>
+  <details class="box" id="methods"><summary>How to read the figures</summary>
+    <p>The counter started on 15 December 2026. Figures include only people who allow statistics. Blocking, declining, clearing browser data or switching devices can affect the count. Activity before the counter went live cannot be recovered.</p>
+    <p><strong>Visitors</strong> estimates different consenting browsers in the selected dates. The browser reports the number of days since it last visited, capped at 90. The report counts it once if its previous visit fell before the start of this period. Adding daily visitor counts will double-count returning browsers.</p>
+    <p><strong>Visits</strong> start on the first recorded page, after 30 minutes without activity or at midnight in Berlin. A second page or a measured link click makes a visit engaged. Viewing the same page again adds one page view.</p>
+    <p><strong>Key clicks</strong> include opening the submission form, clicking the partnership email or opening checkout when available. Each visit counts at most once towards the key-click rate. The individual action totals include repeat clicks. Personal enquiries are excluded.</p>
+    <p><strong>Sources</strong> use the campaign tags on the entry page, then the referring site when available. The website reports categories only. Screen widths are approximate and do not identify a device. Language means the version viewed.</p>
+    <p><strong>Coverage</strong> includes up to 365 days of totals. Periods of up to 90 days can be compared with the preceding period of equal length when available. Today is partial. CSV files contain one row per calendar day. Counts are estimates and can include automated visits that imitate real requests.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://ipons2027.com/privacy/#statistics">Read the website privacy notice ↗</a></p>
+
+  </details>
+  <noscript>Enable JavaScript to view this private report.</noscript>
+</main>
+<footer><div class="wrap row"><strong>IPONS 2027 · Website statistics</strong><span id="stamp"></span></div></footer>
+</template>
+<script>(() => {
+  'use strict';
+  const config = {"endpoint":"https://script.google.com/macros/s/AKfycbzxTl2S0AG8jXFcHV4GHRY6PoCSTMb1nmcdhfO2qFscyfwbR85nhviCeUx-xtDZsnxO/exec","salt":"7e783ea1a523f5395ef05e9685df295b","iterations":600000};
+  const byId = id => document.getElementById(id);
+  const form = byId('access'), input = byId('key'), reveal = byId('reveal'), submit = byId('enter');
+  const message = text => {
+    byId('entry-error').textContent = text;
+    byId('entry-error').hidden = !text;
+  };
+  if (window.self !== window.top || location.origin !== 'https://ipons2027.com' || !window.crypto?.subtle) {
+    message('Open https://ipons2027.com/stats/ directly in a current browser to sign in.');
+    return;
+  }
+  let session = '', expires = 0, pending = false, closed = false;
+  const asHex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('');
+  async function derive(passphrase) {
+    const encoder = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', encoder.encode(passphrase), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({
+      name:'PBKDF2', hash:'SHA-256', iterations:config.iterations, salt:encoder.encode(config.salt)
+    }, base, 256);
+    return asHex(new Uint8Array(bits));
+  }
+  async function request(body, leaving = false) {
+    // POST only. Keep the passphrase and all session information out of URLs and browser storage.
+    const options = {method:'POST', mode:'cors', credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer',
+      redirect:'follow', body, keepalive:leaving};
+    if (!leaving && window.AbortSignal?.timeout) options.signal = AbortSignal.timeout(25000);
+    const response = await fetch(config.endpoint, options);
+    if (!response.ok) throw Error('Read failed');
+    if (!leaving) return response.json();
+  }
+  function forgetSession() {
+    const current = session;
+    session = '';
+    input.value = '';
+    if (!current) return;
+    closed = true;
+    byId('report-root').replaceChildren();
+    byId('report-root').hidden = true;
+    byId('sign-in').hidden = false;
+    submit.disabled = true;
+    request('leave '+current, true).catch(()=>{});
+  }
+  function lock() {
+    if (closed) return;
+    forgetSession();
+    location.replace('/stats/');
+  }
+  function expired() {
+    if (closed) return true;
+    if (session && Date.now() >= expires) { lock(); return true; }
+    return false;
+  }
+  async function readAgain() {
+    if (!session || expired()) return null;
+    const result = await request('refresh '+session);
+    if (closed) return null;
+    if (result.status !== 'ok') { lock(); return null; }
+    return result.report;
+  }
+  function conceal() {
+    input.type='password';
+    reveal.textContent='Show';
+    reveal.setAttribute('aria-pressed','false');
+  }
+  reveal.addEventListener('click',()=>{
+    if (input.type==='text') { conceal(); return; }
+    input.type='text';
+    reveal.textContent='Hide';
+    reveal.setAttribute('aria-pressed','true');
+  });
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if (pending || session || !input.value || closed) return;
+    pending=true;
+    message('');
+    submit.disabled=true;
+    submit.textContent='Checking…';
+    input.setAttribute('aria-invalid','false');
+    conceal();
+    try {
+      const proof=derive(input.value);
+      input.value='';
+      const next = asHex(crypto.getRandomValues(new Uint8Array(32)));
+      const reply = await request('enter '+await proof+' '+next);
+      if (closed) return;
+      if (reply.status === 'locked') {
+        message('That passphrase didn’t match. Check the capital letters and try again.');
+        input.setAttribute('aria-invalid','true');
+        input.focus();
+        return;
+      }
+      if (reply.status === 'wait') {
+        message('Please wait a minute before trying again.');
+        return;
+      }
+      if (reply.status !== 'ok' || !reply.report || !Array.isArray(reply.report.search)) throw Error('Unexpected reply');
+      session=next;
+      expires=Date.now()+1800000;
+      byId('report-root').appendChild(byId('dashboard-template').content.cloneNode(true));
+      byId('sign-in').hidden=true;
+      byId('report-root').hidden=false;
+      byId('signout').addEventListener('click',lock);
+      showReport(reply.report, readAgain);
+      byId('overview').setAttribute('tabindex','-1');
+      byId('overview').focus({preventScroll:true});
+      window.scrollTo(0,0);
+      window.setTimeout(lock,1800000);
+    } catch (_) {
+      if (session) { lock(); return; }
+      message('The report couldn’t connect. Check your connection and try again.');
+    } finally {
+      pending=false;
+      submit.disabled=!!session || closed;
+      submit.textContent='View statistics →';
+    }
+  });
+  window.addEventListener('pagehide',forgetSession);
+  window.addEventListener('pageshow',e=>{ if(e.persisted && closed) location.replace('/stats/'); });
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) expired(); });
+  submit.disabled=false;
+
+  function showReport(snapshot, refreshReport) {
+    'use strict';
+const S = {"version":1,"zone":"Europe/Berlin","pages":["home","call","submit","programme","visit","register","committee","support","privacy","impressum"],"languages":["en","de","fr","es"],"sources":["direct","google","search","ipons","uci","charite","newsletter","committee","partner","linkedin","bluesky","facebook","instagram","mastodon","x","social","email","qr","academic","referral"],"campaigns":["none","launch","call","deadline","registration","programme","partnerships","travel","reminder"],"widths":["small","medium","large"],"actions":["view","form","partners","checkout","contact","travel","membership","language"],"keyActions":["form","partners","checkout"],"maxRange":90,"keepDays":365};
+let state = snapshot;
+// Functions used in the private dashboard and regression tests. All dates are Berlin calendar labels.
+const LAUNCH = '2026-12-15';
+const total = a => a.reduce((n, count) => n + count, 0);
+const shift = (date, n) => new Date(Date.parse(date + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+const span = (start, end) => 1 + Math.round((Date.parse(end) - Date.parse(start)) / 86400000);
+function rangeFor(now, selection, start, end) {
+  const today = now.slice(0, 10);
+  const earliest = [LAUNCH, shift(today, 1 - S.keepDays)].sort().pop();
+  if (selection !== 'custom') {
+    end = selection === 'yesterday' ? shift(today, -1) : today;
+    const count = selection === 'yesterday' ? 1 : Number(selection);
+    start = [earliest, shift(end, 1 - count)].sort().pop();
+  }
+  if (![start, end].every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && shift(d,0) === d)
+    || end < start || start < earliest || end > today || span(start, end) > S.maxRange) return null;
+  const previous = shift(start, -span(start, end));
+  return { start, end, today, earliest, compare: previous >= earliest ? previous : null };
+}
+function summarise(days, start, end) {
+  const zeros = n => Array(n).fill(0);
+  const result = {
+    views: 0, visits: 0, visitors: 0, engaged: 0, goals: 0, newBrowsers: 0, daily: [],
+    pages: zeros(S.pages.length), languages: zeros(S.languages.length), landings: zeros(S.pages.length),
+    sources: zeros(S.sources.length), sourceGoals: zeros(S.sources.length),
+    campaigns: zeros(S.campaigns.length), campaignGoals: zeros(S.campaigns.length),
+    widths: zeros(S.widths.length), hours: zeros(6), clicks: zeros(S.actions.length-1)
+  };
+  if (span(start, end) > S.maxRange || end < start) throw Error('Unsupported range');
+  for (let date=start, index=0; date <= end; date=shift(date,1), index++) {
+    const d = days[date];
+    const row = { date, visitors:0, visits:0, views:0, engaged:0, goals:0, clicks:zeros(S.actions.length-1) };
+    result.daily.push(row);
+    if (!d) continue;
+    row.visits = total(d.sources);
+    row.views = total(d.pages);
+    row.visitors = total(d.gaps);
+    row.engaged = d.engaged;
+    row.goals = d.goals;
+    row.clicks = d.clicks.slice();
+    result.visits += row.visits;
+    result.views += row.views;
+    // Day N contributes only browsers whose previous active day precedes the reporting window.
+    // gaps[0] = yesterday, gaps[89] = 90+ days, gaps[90] = no previous local state.
+    result.visitors += total(d.gaps.slice(index));
+    result.newBrowsers += d.gaps[S.maxRange];
+    result.engaged += row.engaged;
+    result.goals += row.goals;
+    for (const field of ['landings','sources','sourceGoals','campaigns','campaignGoals','widths','hours','clicks']) {
+      d[field].forEach((value,i) => { result[field][i] += value; });
+    }
+    d.pages.forEach((value,i) => {
+      result.pages[Math.floor(i/S.languages.length)] += value;
+      result.languages[i%S.languages.length] += value;
+    });
+  }
+  return result;
+}
+const share = (n, denominator) => denominator ? (100*n/denominator).toFixed(1).replace(/\.0$/,'')+'%' : '—';
+const numeric = n => n.toLocaleString('en-GB');
+function campaignLink(page, language, source, campaign) {
+  if (!S.pages.includes(page) || !S.languages.includes(language) || !S.sources.includes(source)
+    || !S.campaigns.includes(campaign) || source === 'direct' || campaign === 'none') throw Error('Unsupported campaign');
+  const path = (language==='en'?'':'/'+language) + (page==='home'?'/':'/'+page+'/');
+  const social = ['linkedin','facebook','bluesky','instagram','mastodon','x','social'];
+  const medium = ['newsletter','committee','email'].includes(source) ? 'email' : source==='qr' ? 'qr' : social.includes(source) ? 'social' : 'referral';
+  return 'https://ipons2027.com' + path + '?utm_source=' + source + '&utm_medium=' + medium + '&utm_campaign=' + campaign;
+}
+function dailyCsv(r) {
+  const header = ['Berlin date','Daily browsers','Visits','Page views','Engaged visits','Visits with key clicks',
+    ...S.actions.slice(1).map(a=>a+' clicks')];
+  return [header,...r.daily.map(d=>[d.date,d.visitors,d.visits,d.views,d.engaged,d.goals,...d.clicks])]
+    .map(row=>row.join(',')).join('\r\n')+'\r\n';
+}
+
+const el = id => document.getElementById(id);
+const label = {
+ pages: ['Home','Call for abstracts','Submit your work','Programme','Plan your visit','Registration','Committee','Support','Privacy','Impressum'],
+ languages: ['English','Deutsch','Français','Español'],
+ sources: ['Direct / unknown','Google','Other search','IPONS','UC Irvine','Charité','Newsletter','Committee','Partner','LinkedIn','Bluesky','Facebook','Instagram','Mastodon','X / Twitter','Other social','Email','QR code','Academic site','Other referral'],
+ campaigns: ['Untagged','Launch','Call for abstracts','Deadline','Registration','Programme','Partnerships','Travel','Reminder'],
+ clicks: ['Submission form','Partnership email','Booking checkout','Committee email','Travel offers','Join IPONS','Language change'],
+ hours: ['00:00–03:59','04:00–07:59','08:00–11:59','12:00–15:59','16:00–19:59','20:00–23:59'],
+ widths: ['Small · under 640 px','Medium · 640–1,023 px','Large · 1,024 px or more']
+};
+const fmt = (date, year=true) => new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{
+  day:'numeric', month:'short', year:year?'numeric':undefined, timeZone:'UTC'
+});
+const interval = (from,to) => from === to ? fmt(from) : fmt(from,from.slice(0,4)!==to.slice(0,4)) + ' – ' + fmt(to);
+const sortOrder = list => list.map((_,i)=>i).sort((a,b)=>list[b]-list[a]);
+const bar = (n,scale) => '<span aria-hidden="true" class="bar"><i style="width:'+(scale?n/scale*100:0)+'%"></i></span>';
+const table = (heads,rows) => '<table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+
+  '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const noData = text => '<p class="empty">'+text+'</p>';
+let report;
+function card(title, value, caption, previous) {
+ let change = '';
+ if (previous != null) {
+  const d = value - previous;
+  const delta = d === 0 ? 'Unchanged' : (d>0?'↑ ':'↓ ') + (previous>0?share(Math.abs(d),previous):numeric(d)+' from zero');
+  change = '<span class="change '+(d>0?'up':d<0?'down':'')+'">'+delta+' · prior '+numeric(previous)+'</span>';
+ }
+ return '<div class="metric"><h2>'+title+'</h2><strong>'+numeric(value)+'</strong><p>'+caption+change+'</p></div>';
+}
+function rankTable(field, values, other) {
+ const page = field === 'pages';
+ const indices = sortOrder(values).filter(i=>values[i] || other[i]);
+ if (!indices.length) return noData(({pages:'Page views will appear here.',sources:'Sources will appear after the first visit.',
+   campaigns:'Tagged and untagged visits will appear here.'})[field]);
+ const max = Math.max(...values);
+ return table(page?['Page','Views','Entries','Share¹']:[field==='sources'?'Source':'Campaign','Visits','Key visits','Rate'],
+   indices.map(i=>[label[field][i]+bar(values[i],max),'<strong>'+numeric(values[i])+'</strong>',numeric(other[i]),
+     page?share(values[i],total(values)):share(other[i],values[i])])) +
+    (page?'<p class="meta">¹ Share of all page views.</p>':'<p class="meta">Key visits include at least one key click. Rate is their share of visits.</p>');
+}
+function breakdown(field,values) {
+ const isClicks=field==='clicks';
+ const scale=isClicks?Math.max(...values):total(values);
+ return values.map((n,i)=>'<div class="item"><span>'+label[field][i]+'</span><strong>'+numeric(n)+
+   (isClicks?'':'<small>'+share(n,scale)+'</small>')+'</strong>'+bar(n,scale)+'</div>').join('');
+}
+function drawChart() {
+ const field=el('trendSelect').value, points=report.daily, values=points.map(d=>d[field]);
+ const graph=el('plot'), detail=el('point');
+ detail.textContent='';
+ if (!report.views && !report.visits) {
+  graph.innerHTML='<div class="waiting"><strong>No counted visits yet</strong><p>Figures appear when someone opts in during these dates. You can already <a href="#builder">prepare a campaign link</a> for your next announcement.</p></div>';
+  return;
+ }
+ if (Math.max(...values) === 0) { graph.innerHTML=noData('No activity for this metric in the selected dates.'); return; }
+ const W=Math.max(280,Math.round(graph.clientWidth||600)), H=218, left=39, right=8, bottom=184;
+ const step=(W-left-right)/values.length, bw=Math.min(68,Math.max(1.6,step*.68));
+ const intervals=Math.min(4,Math.max(...values)), unit=Math.ceil(Math.max(...values)/intervals), max=unit*intervals;
+ const title=el('trendSelect').selectedOptions[0].textContent;
+ let svg='<svg role="group" aria-label="'+title+' by date" viewBox="0 0 '+W+' '+H+'">';
+ const text=(x,y,s,anchor)=>'<text fill="#595854" font-size="11" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+ for(let i=0;i<=intervals;i++){
+  const y=bottom-i*160/intervals;
+  svg+='<line stroke="#d7d4ca" x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'"/>'+text(left-7,y+4,numeric(i*unit),'end');
+ }
+ const labels=new Set(), nLabels=Math.min(values.length,Math.max(2,Math.floor((W-left)/85)));
+ for(let j=0;j<nLabels;j++) labels.add(Math.round((values.length-1)*j/Math.max(1,nLabels-1)));
+ const pointDescription=i=>fmt(points[i].date)+' · '+title+' '+numeric(values[i]);
+ points.forEach((point,i)=>{
+  const x=left+step*(i+.5),h=values[i]/max*160;
+  if(h>0) svg+='<rect class="data" x="'+(x-bw/2)+'" y="'+(bottom-h)+'" width="'+bw+'" height="'+h+
+   '" rx="1" tabindex="0" aria-label="'+pointDescription(i)+'" data-index="'+i+'"><title>'+pointDescription(i)+'</title></rect>';
+  if(labels.has(i)) {
+   const anchor=values.length===1?'middle':i===0?'start':i===values.length-1?'end':'middle';
+   const xpos=anchor==='start'?left:anchor==='end'?W-right:x;
+   svg+=text(xpos,bottom+23,fmt(point.date,false),anchor);
+  }
+ });
+ graph.innerHTML=svg+'</svg>';
+ detail.textContent=pointDescription(points.length-1);
+ graph.querySelectorAll('rect.data').forEach(rect=>{
+  const reveal=()=>{detail.textContent=pointDescription(Number(rect.dataset.index));};
+  ['focus','pointerenter','click'].forEach(event=>rect.addEventListener(event,reveal));
+ });
+}
+function displayProblem(text) {
+ el('problem').hidden=!text;
+ el('problem').textContent=text;
+}
+function render() {
+ const range=rangeFor(state.now,el('period').value,el('from').value,el('to').value);
+ const custom=el('period').value==='custom';
+ el('custom').hidden=!custom;
+ el('period').querySelector('[value="yesterday"]').disabled=state.now.slice(0,10)<=LAUNCH;
+ if (!range) {
+  displayProblem('Choose up to 90 days between the start of counting and today. Your previous report is still shown.');
+  return;
+ }
+ const {start,end,today,earliest,compare}=range;
+ displayProblem('');
+ for (const id of ['from','to']) { el(id).min=earliest; el(id).max=today; }
+ el('from').value=start; el('to').value=end;
+ el('dateRange').textContent=interval(start,end)+' · Berlin time'+(end===today?' · Today so far':'');
+ el('coverage').textContent='Opted-in traffic only. Counting began on 15 Dec 2026. '+
+   (compare?'Compared with '+interval(compare,shift(start,-1))+'.':'Comparisons appear once there is a full preceding period.');
+ report=summarise(state.days,start,end);
+ const r=report, prev=compare?summarise(state.days,compare,shift(start,-1)):null;
+ el('metrics').innerHTML=card('Visitors',r.visitors,'Estimated browsers',prev?.visitors)+
+  card('Visits',r.visits,'30-minute inactivity limit',prev?.visits)+
+  card('Page views',r.views,r.visits?(r.views/r.visits).toFixed(1)+(r.views===r.visits?' page per visit':' pages per visit'):'Across four languages',prev?.views)+
+  card('Visits with key clicks',r.goals,r.visits?share(r.goals,r.visits)+' of visits':'Form, partners or booking',prev?.goals);
+ el('quality').innerHTML='<span><strong>'+share(r.engaged,r.visits)+'</strong> engaged</span><span><strong>'+numeric(r.newBrowsers)+
+  '</strong> first seen</span><span><strong>'+numeric(r.visitors-r.newBrowsers)+'</strong> returning</span>';
+ el('history').innerHTML=table(['Date','Visitors','Visits','Views','Key visits'],r.daily.slice().reverse().map(d=>[fmt(d.date),d.visitors,d.visits,d.views,d.goals]));
+ el('pages').innerHTML=rankTable('pages',r.pages,r.landings);
+ el('sources').innerHTML=rankTable('sources',r.sources,r.sourceGoals);
+ el('campaigns').innerHTML=rankTable('campaigns',r.campaigns,r.campaignGoals);
+ for (const field of ['languages','clicks','hours','widths']) el(field).innerHTML=breakdown(field,r[field]);
+ document.querySelectorAll("[data-search]").forEach(node=>{node.textContent=state.search[Number(node.dataset.search)];});
+ el('stamp').textContent='Updated '+fmt(today)+' at '+state.now.slice(11)+' Berlin time';
+ el('export').disabled=false;
+ drawChart();
+}
+function updateLink() {
+ el('url').value=campaignLink(el('target').value,el('lang').value,el('via').value,el('campaign').value);
+ el('copied').textContent='';
+}
+function setupBuilder() {
+ const fill=(id,field,initial,allowed)=>{
+  S[field].forEach((value,i)=>{
+   if (allowed && !allowed.includes(value)) return;
+   el(id).add(new Option(label[field][i],value));
+  });
+  el(id).value=initial;
+  el(id).addEventListener('change',updateLink);
+ };
+ fill('target','pages','call',S.pages.slice(0,8));
+ fill('lang','languages','en');
+ fill('via','sources','newsletter',S.sources.slice(3,18));
+ fill('campaign','campaigns','call',S.campaigns.slice(1));
+ updateLink();
+ el('copy').addEventListener('click',async()=>{
+   try {
+    await navigator.clipboard.writeText(el('url').value);
+    el('copied').textContent='Copied. The link is ready to share.';
+   } catch (_) {
+    el('url').focus();el('url').select();
+    el('copied').textContent='The link is selected. Press ⌘C or Ctrl+C to copy.';
+   }
+ });
+}
+el('period').addEventListener('change',render);
+el('apply').addEventListener('click',render);
+el('trendSelect').addEventListener('change',drawChart);
+el('refresh').addEventListener('click',()=>{
+ const btn=el('refresh');
+ const done=()=>{btn.textContent='Refresh';btn.disabled=false;};
+ btn.disabled=true;btn.textContent='Refreshing…';
+ const failure=()=>{done();displayProblem('Could not update. The previous figures are still here. Reload this page to try again.');};
+ try {
+  refreshReport().then(data=>{if(data){state=data;done();render();}}).catch(failure);
+ } catch (_) { failure(); }
+});
+el('export').addEventListener('click',()=>{
+ if(!report) return;
+ const blob=new Blob([dailyCsv(report)],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='ipons2027-'+report.daily[0].date+'-to-'+report.daily.at(-1).date+'.csv';
+ document.body.appendChild(a);a.click();a.remove();
+ window.setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+document.addEventListener('click',e=>{
+ const anchor=e.target.closest('a[href^="#"]');
+ if(!anchor) return;
+ const section=document.querySelector(anchor.getAttribute('href'));
+ if(section) { e.preventDefault();section.setAttribute('tabindex','-1');section.focus({preventScroll:true});section.scrollIntoView(); }
+});
+let resize;
+window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(drawChart,180);});
+setupBuilder();
+render();
+  }
+})();
+</script></body></html>
