@@ -408,6 +408,12 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .public-footer p, .public-footer details { max-width: 85ch; font-size: var(--text-sm); }
 .public-footer p + p, .public-footer details { margin-top: var(--space-sm); }
 .public-footer .foot__credits { margin-top: var(--space-lg); }
+.public-footer__end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md) var(--space-lg); align-items: end; }
+.public-footer__dashboard { display: grid; place-items: center; justify-self: end; width: 60px; height: 60px; border-radius: 50%; }
+.public-footer__dashboard img { width: 52px; height: auto; }
+.public-footer__dashboard:hover, .public-footer__dashboard:focus-visible { background: var(--color-accent-3); }
+.public-footer__dashboard:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.public-footer__dashboard:active { background: var(--color-paper-3); }
 @media (max-width: 60rem) {
   .public-header__row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm) var(--space-lg); }
   .public-header__action { grid-column: 2; grid-row: 1; }
@@ -423,6 +429,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .public-nav { grid-row: 4; }
   .language-switcher nav { right: auto; left: 0; }
   .public-nav ul { gap: 0 var(--space-md); }
+  .public-footer__end { grid-template-columns: minmax(0, 1fr); }
   .public-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .stats-choice { background: var(--color-paper-3); border-bottom: var(--rule-bar) solid; }
@@ -617,14 +624,21 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
         <li><a href="/support/">Support the conference</a></li>
       </ul>
     </nav>
-    <p>The 29th International Nursing Philosophy Conference, at Charité, Berlin, and online, 28–30 July 2027. In association with the <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
-    <p>Email the full organising committee at <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a>. For partnerships, write to <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
-    <p><a href="/privacy/">Privacy</a> <a href="/impressum/">Impressum</a></p>
-    <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Visitor statistics <span id="stats-on" hidden="">· On</span><span id="stats-off" hidden="">· Off</span></button>
-    <p id="stats-signal" hidden="">Visitor statistics are off because of your browser’s privacy settings.</p>
-    <p id="stats-unavailable" role="status" hidden="">Statistics are off because this browser could not save your choice.</p>
-    <div id="stats-slot"></div>
+    <div class="public-footer__end">
+      <div>
+        <p>The 29th International Nursing Philosophy Conference, at Charité, Berlin, and online, 28–30 July 2027. In association with the <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
+        <p>Email the full organising committee at <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a>. For partnerships, write to <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
+        <p><a href="/privacy/">Privacy</a> <a href="/impressum/">Impressum</a></p>
+        <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Visitor statistics <span id="stats-on" hidden="">· On</span><span id="stats-off" hidden="">· Off</span></button>
+        <p id="stats-signal" hidden="">Visitor statistics are off because of your browser’s privacy settings.</p>
+        <p id="stats-unavailable" role="status" hidden="">Statistics are off because this browser could not save your choice.</p>
+        <div id="stats-slot"></div>
 <details class="committee-credits"><summary>Photograph sources and credits</summary><ul><li>Jonathan Bayuo: <a href="https://staffprofile.unisq.edu.au/Profile/Jonathan-Bayuo">University of Southern Queensland</a>.</li><li>Miriam Bender: <a href="https://www.faculty.uci.edu/profile/?facultyId=6106">UC Irvine faculty profile</a>.</li><li>Jerome V. Cleofas: <a href="https://old.dlsu.edu.ph/research/research-centers/sdrc/jerome-cleofas">De La Salle University</a>.</li><li>Jess Dillard-Wright: <a href="https://compostcollaborative.online/people/jess/">The Compost Collaborative</a>.</li><li>Thomas Falkenstein: <a href="https://www.kl.ac.at/en/person/thomas-falkenstein-ba-msc">Karl Landsteiner University of Health Sciences</a>.</li><li>Christopher Kahle: Photograph supplied by Christopher Kahle.</li><li>Annie-Claude Laurin: <a href="https://www.iucpq.ca/en/chercheurs-et-chercheuses/dre-annie-claude-laurin/">IUCPQ – Université Laval</a>.</li><li>Abby Parish: <a href="https://medicine.vumc.org/department-directory/Abigail-Parish">Vanderbilt University Medical Center</a>.</li><li>Jamie B. Smith: <a href="https://commons.wikimedia.org/wiki/File:Jamie_B_Smith,_nurse_and_researcher,_portrait.jpg">Jamie B Smith</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Displayed in a portrait frame; original image unchanged.</li><li>Eva Willis: Photograph supplied by Eva Willis.</li></ul></details>
+      </div>
+      <a class="public-footer__dashboard" href="/stats/" rel="nofollow" aria-label="Committee dashboard" title="Committee dashboard">
+        <img src="/img/committee-octopus.svg" alt="" width="52" height="48">
+      </a>
+    </div>
   </div>
 </footer>
 

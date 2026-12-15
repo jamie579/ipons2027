@@ -240,6 +240,12 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .public-footer p, .public-footer details { max-width: 85ch; font-size: var(--text-sm); }
 .public-footer p + p, .public-footer details { margin-top: var(--space-sm); }
 .public-footer .foot__credits { margin-top: var(--space-lg); }
+.public-footer__end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md) var(--space-lg); align-items: end; }
+.public-footer__dashboard { display: grid; place-items: center; justify-self: end; width: 60px; height: 60px; border-radius: 50%; }
+.public-footer__dashboard img { width: 52px; height: auto; }
+.public-footer__dashboard:hover, .public-footer__dashboard:focus-visible { background: var(--color-accent-3); }
+.public-footer__dashboard:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.public-footer__dashboard:active { background: var(--color-paper-3); }
 @media (max-width: 60rem) {
   .public-header__row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm) var(--space-lg); }
   .public-header__action { grid-column: 2; grid-row: 1; }
@@ -255,6 +261,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .public-nav { grid-row: 4; }
   .language-switcher nav { right: auto; left: 0; }
   .public-nav ul { gap: 0 var(--space-md); }
+  .public-footer__end { grid-template-columns: minmax(0, 1fr); }
   .public-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .stats-choice { background: var(--color-paper-3); border-bottom: var(--rule-bar) solid; }
@@ -435,14 +442,21 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
         <li><a href="/de/support/">Die Konferenz unterstützen</a></li>
       </ul>
     </nav>
-    <p>Die 29. Internationale Konferenz für Pflegephilosophie an der Charité in Berlin und online, 28.–30. Juli 2027. In Zusammenarbeit mit der <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
-    <p>Unter <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a> erreichen Sie das gesamte Organisationskomitee. Für Partnerschaften schreiben Sie an <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
-    <p><a href="/de/privacy/">Datenschutz</a> <a href="/de/impressum/">Impressum</a></p>
-    <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Besuchsstatistik <span id="stats-on" hidden="">· Ein</span><span id="stats-off" hidden="">· Aus</span></button>
-    <p id="stats-signal" hidden="">Aufgrund der Datenschutzeinstellungen Ihres Browsers ist die Besuchsstatistik ausgeschaltet.</p>
-    <p id="stats-unavailable" role="status" hidden="">Die Statistik bleibt ausgeschaltet, weil dieser Browser Ihre Auswahl nicht speichern konnte.</p>
-    <div id="stats-slot"></div>
+    <div class="public-footer__end">
+      <div>
+        <p>Die 29. Internationale Konferenz für Pflegephilosophie an der Charité in Berlin und online, 28.–30. Juli 2027. In Zusammenarbeit mit der <a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
+        <p>Unter <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a> erreichen Sie das gesamte Organisationskomitee. Für Partnerschaften schreiben Sie an <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
+        <p><a href="/de/privacy/">Datenschutz</a> <a href="/de/impressum/">Impressum</a></p>
+        <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Besuchsstatistik <span id="stats-on" hidden="">· Ein</span><span id="stats-off" hidden="">· Aus</span></button>
+        <p id="stats-signal" hidden="">Aufgrund der Datenschutzeinstellungen Ihres Browsers ist die Besuchsstatistik ausgeschaltet.</p>
+        <p id="stats-unavailable" role="status" hidden="">Die Statistik bleibt ausgeschaltet, weil dieser Browser Ihre Auswahl nicht speichern konnte.</p>
+        <div id="stats-slot"></div>
 
+      </div>
+      <a class="public-footer__dashboard" href="/stats/" rel="nofollow" aria-label="Dashboard des Organisationskomitees" title="Dashboard des Organisationskomitees">
+        <img src="/img/committee-octopus.svg" alt="" width="52" height="48">
+      </a>
+    </div>
   </div>
 </footer>
 

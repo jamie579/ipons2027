@@ -474,6 +474,12 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .public-footer p, .public-footer details { max-width: 85ch; font-size: var(--text-sm); }
 .public-footer p + p, .public-footer details { margin-top: var(--space-sm); }
 .public-footer .foot__credits { margin-top: var(--space-lg); }
+.public-footer__end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md) var(--space-lg); align-items: end; }
+.public-footer__dashboard { display: grid; place-items: center; justify-self: end; width: 60px; height: 60px; border-radius: 50%; }
+.public-footer__dashboard img { width: 52px; height: auto; }
+.public-footer__dashboard:hover, .public-footer__dashboard:focus-visible { background: var(--color-accent-3); }
+.public-footer__dashboard:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.public-footer__dashboard:active { background: var(--color-paper-3); }
 @media (max-width: 60rem) {
   .public-header__row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm) var(--space-lg); }
   .public-header__action { grid-column: 2; grid-row: 1; }
@@ -489,6 +495,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .public-nav { grid-row: 4; }
   .language-switcher nav { right: auto; left: 0; }
   .public-nav ul { gap: 0 var(--space-md); }
+  .public-footer__end { grid-template-columns: minmax(0, 1fr); }
   .public-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .stats-choice { background: var(--color-paper-3); border-bottom: var(--rule-bar) solid; }
@@ -668,14 +675,21 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
         <li><a href="/fr/support/">Soutenir le colloque</a></li>
       </ul>
     </nav>
-    <p>Le 29e Colloque international de philosophie infirmière, à Charité, Berlin, et en ligne, du 28 au 30 juillet 2027. En association avec l’<a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
-    <p>Écrivez à l’ensemble du comité d’organisation à <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a>. Pour les partenariats, écrivez à <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
-    <p><a href="/fr/privacy/">Confidentialité</a> <a href="/fr/impressum/">Mentions légales</a></p>
-    <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Statistiques de visite <span id="stats-on" hidden="">· Activées</span><span id="stats-off" hidden="">· Désactivées</span></button>
-    <p id="stats-signal" hidden="">Les statistiques de visite sont désactivées en raison des paramètres de confidentialité de votre navigateur.</p>
-    <p id="stats-unavailable" role="status" hidden="">Les statistiques restent désactivées car ce navigateur n’a pas pu enregistrer votre choix.</p>
-    <div id="stats-slot"></div>
+    <div class="public-footer__end">
+      <div>
+        <p>Le 29e Colloque international de philosophie infirmière, à Charité, Berlin, et en ligne, du 28 au 30 juillet 2027. En association avec l’<a href="https://ipons.online/">International Philosophy of Nursing Society</a>.</p>
+        <p>Écrivez à l’ensemble du comité d’organisation à <a href="mailto:contact@ipons2027.com">contact@ipons2027.com</a>. Pour les partenariats, écrivez à <a href="mailto:partners@ipons2027.com">partners@ipons2027.com</a>.</p>
+        <p><a href="/fr/privacy/">Confidentialité</a> <a href="/fr/impressum/">Mentions légales</a></p>
+        <button id="stats-settings" type="button" aria-controls="stats-choice" aria-expanded="false" hidden="">Statistiques de visite <span id="stats-on" hidden="">· Activées</span><span id="stats-off" hidden="">· Désactivées</span></button>
+        <p id="stats-signal" hidden="">Les statistiques de visite sont désactivées en raison des paramètres de confidentialité de votre navigateur.</p>
+        <p id="stats-unavailable" role="status" hidden="">Les statistiques restent désactivées car ce navigateur n’a pas pu enregistrer votre choix.</p>
+        <div id="stats-slot"></div>
 <p class="foot__credits">Photographies : <a href="https://commons.wikimedia.org/wiki/File:Charit%C3%A9_CCM,_Philippstra%C3%9Fe_11.jpg">Schibo (Bernd Czyborra)</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:Hic_locus_est_ubi_mors.jpg">Immanuel Giel</a> (domaine public, Wikimedia Commons), <a href="https://commons.wikimedia.org/wiki/File:Charite_anathomy_lecture_hall1.jpg">Pcirrus</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, recadrée, Wikimedia Commons).</p>
+      </div>
+      <a class="public-footer__dashboard" href="/stats/" rel="nofollow" aria-label="Tableau de bord du comité" title="Tableau de bord du comité">
+        <img src="/img/committee-octopus.svg" alt="" width="52" height="48">
+      </a>
+    </div>
   </div>
 </footer>
 
