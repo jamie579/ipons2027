@@ -503,6 +503,19 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .public-footer p + p, .public-footer details { margin-top: var(--space-sm); }
 .public-footer .foot__credits { margin-top: var(--space-lg); }
 .public-footer__end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md) var(--space-lg); align-items: end; }
+.public-footer__committee { display: flex; justify-self: end; align-items: center; gap: var(--space-xs); }
+.public-footer__review { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; }
+.public-footer__review svg { width: 54px; height: auto; overflow: visible; }
+.public-footer__review:is(:hover, :focus-visible) { background: var(--color-accent-3); }
+.public-footer__review:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .public-footer__review .blink { transform-origin: 65px 43px; animation: dougie-blink 5.2s ease-in-out infinite; }
+  .public-footer__review:is(:hover, :focus-visible) .tail { transform-origin: 116px 133px; animation: dougie-wag .23s ease-in-out infinite alternate; }
+  .public-footer__review.jump .hop { transform-origin: 80px 148px; animation: dougie-hop .3s ease-out; }
+  @keyframes dougie-blink { 0%, 41%, 45%, 100% { transform: scaleY(1); } 43% { transform: scaleY(.06); } }
+  @keyframes dougie-wag { from { transform: rotate(-18deg); } to { transform: rotate(19deg); } }
+  @keyframes dougie-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-20px) rotate(3deg); } 80% { transform: translateY(0) scaleY(.95); } }
+}
 .public-footer__dashboard { display: grid; place-items: center; justify-self: end; width: 60px; height: 60px; border-radius: 50%; }
 .public-footer__dashboard img { width: 52px; height: auto; }
 .public-footer__dashboard:hover, .public-footer__dashboard:focus-visible { background: var(--color-accent-3); }
@@ -714,9 +727,57 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
         <div id="stats-slot"></div>
 
       </div>
-      <a class="public-footer__dashboard" href="/stats/" rel="nofollow" aria-label="Panel del comité" title="Panel del comité">
-        <img src="/img/committee-octopus.svg" alt="" width="52" height="48">
-      </a>
+      <div class="public-footer__committee">
+        <a class="public-footer__dashboard" href="/stats/" rel="nofollow" aria-label="Panel del comité" title="Panel del comité">
+          <img src="/img/committee-octopus.svg" alt="" width="52" height="48">
+        </a>
+        <a class="public-footer__review" href="/review/" rel="nofollow" aria-label="Acceso del comité · Demostración de la revisión" title="Acceso del comité · Demostración de la revisión"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 159" aria-hidden="true" focusable="false" class="dougie">
+ <g class="hop" stroke="#181522" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1">
+  <g class="tail" fill="#262330">
+   <path d="M104 120Q126 132 134 107C134 103 131 103 133 98Q127 90 132 84Q137 76 144 81Q150 80 153 89C158 93 155 100 154 104C156 108 152 114 149 116C144 132 130 140 107 141Z"></path>
+   <path d="M142 87q7 2 6 8m-3 15-3 6" fill="none" stroke="#595466"></path>
+  </g>
+  <path d="M45 77Q35 90 36 101C31 109 33 115 31 119C23 119 15 129 19 135C15 142 25 144 32 144L114 145Q138 145 129 132C131 119 123 112 115 110Q111 96 104 94L95 81Z" fill="#2d2b37"></path>
+  <path d="M46 98q-12 8-7 18q-6 7 0 11l-2 9q-10 4-6 11q5 7 26 3q7-1 6-12l3-17M89 102q7 8 6 19l2 15q10 3 6 11q-5 7-25 3q-6-3-5-13l-2-16" fill="#282634"></path>
+  <path d="M45 143q3-5 8-2m29 1q4-5 8-1m15-25q8 2 10 11m-59-23q4 6 10 3m-17 5 4 4" stroke="#555260" stroke-width="3" fill="none"></path>
+  <path d="M37 76Q62 92 98 72L102 86Q65 106 34 88Z" fill="#56b5ed"></path>
+  <circle cx="60" cy="96" r="4" fill="none" stroke="#eee9dc" stroke-width="2.4"></circle>
+  <path d="M52 99C45 92 40 101 45 104C39 111 47 116 52 110L66 110C73 117 79 110 74 105C78 99 70 95 66 100Z" fill="#41a7ed" stroke-width="2.3" transform="rotate(-9 60 105)"></path>
+  <g transform="rotate(-11 65 49)">
+   <path d="M35 23Q24 14 17 25Q9 23 10 33Q4 36 7 45Q1 52 8 58Q5 68 15 70Q17 79 25 74Q40 77 44 57ZM90 26Q103 14 110 22Q120 20 123 33Q132 36 128 45Q135 53 130 59Q135 66 125 71Q124 80 114 78Q108 84 100 78L88 58Z" fill="#24212c"></path>
+   <path d="M19 30q-6 1-4 9m2 17q-3 6 4 8M111 29q9 1 7 11m3 13q3 10-4 13" fill="none" stroke="#4d4a5b"></path>
+   <path d="M28 52Q20 46 25 38Q21 27 32 24Q31 14 43 14Q46 4 57 9Q64 2 73 9Q83 3 88 15Q98 13 100 23Q111 26 106 38Q113 46 105 53Q111 61 103 67Q106 76 96 77Q88 88 68 83L40 79Q31 79 30 70Q20 63 28 52Z" fill="#302d3b"></path>
+   <path d="M40 24q2-9 10-5q3-6 9-3M70 18q5-5 10 1M89 28q8-2 8 6M33 53q-5 6 1 9" fill="none" stroke="#5b5869"></path>
+   <g class="blink" fill="#fffbed">
+    <ellipse cx="46" cy="43" rx="9" ry="10"></ellipse><ellipse cx="84" cy="43" rx="9" ry="10"></ellipse>
+    <g fill="#64432b" stroke-width="2"><circle cx="45" cy="44" r="7"></circle><circle cx="83" cy="44" r="7"></circle></g>
+    <g fill="#15131a" stroke="none"><circle cx="44" cy="44" r="5"></circle><circle cx="82" cy="44" r="5"></circle></g>
+    <g stroke="none"><circle cx="42" cy="41" r="2.3"></circle><circle cx="80" cy="41" r="2.3"></circle></g>
+   </g>
+   <path d="M45 67Q47 91 59 92C72 95 80 81 83 66Z" fill="#16141f"></path>
+   <path d="M54 77C57 73 68 74 72 77C79 102 53 106 54 77Z" fill="#ff749d"></path>
+   <path d="M63 79l1 7" stroke="#bc3459" stroke-width="2.2"></path>
+   <path d="M61 44C54 44 52 48 50 52C41 52 38 58 38 62Q29 68 35 73Q34 80 43 79Q48 86 60 75Q74 85 81 78Q91 77 86 67Q90 57 78 54Q73 43 61 44Z" fill="#494551" stroke-width="2.6"></path>
+   <path d="M43 69q3-4 7-2m20 1q5-5 9 2m-18 2v3" fill="none" stroke="#272531" stroke-width="2.4"></path>
+   <path d="M47 58C49 51 71 50 74 57Q77 66 61 71Q44 66 47 58Z" fill="#181521"></path>
+   <path d="M52 58q4-3 10-2" stroke="#938e9f" fill="none"></path>
+  </g>
+ </g>
+</svg></a>
+      </div>
+      <script>
+      (() => {
+        const link = document.currentScript.previousElementSibling.querySelector('.public-footer__review');
+        link.addEventListener('click', event => {
+          if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+              matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          event.preventDefault();
+          if (link.classList.contains('jump')) return;
+          link.classList.add('jump');
+          setTimeout(() => { link.classList.remove('jump'); location.assign(link.href); }, 300);
+        });
+      })();
+      </script>
     </div>
   </div>
 </footer>
